@@ -32,6 +32,11 @@ const teamMembers = [
     role: 'Strategy & Operations Manager',
     image: '/claire-lee.jpg',
   },
+  {
+    name: 'Gyedong Jeon',
+    role: 'Software Engineer',
+    image: '/gyedong-jeon.jpg',
+  },
 ];
 
 export default function TeamSection({ showFullHeader = true }) {

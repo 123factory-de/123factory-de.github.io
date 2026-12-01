@@ -214,6 +214,11 @@ const TEAM_MEMBERS = [
     image: '/claire-lee.jpg',
     bio: 'Spearheading deal curation, startup scouting, and dual-hub operational excellence between Korean innovation clusters and European markets.',
   },
+  {
+    name: 'Gyedong Jeon',
+    role: 'Software Engineer',
+    image: '/gyedong-jeon.jpg',
+  },
 ];
 
 // 6 PSL-Style Accelerator Stages
