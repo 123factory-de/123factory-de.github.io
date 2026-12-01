@@ -45,7 +45,11 @@ export default function ImpressumView() {
           border-top: 1px solid rgba(255, 255, 255, 0.08);
           font-size: 13.5px;
           color: rgba(255, 255, 255, 0.5);
-          text-align: center;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 16px;
         }
         .impressum-footer-note a,
         .impressum-scroll-top-btn {
@@ -370,7 +374,7 @@ export default function ImpressumView() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M12 19l-7-7 7-7"/>
             </svg>
-            Back to 123 Factory
+            {lang === 'de' ? 'Zurück zur Startseite' : 'Back to Home'}
           </Link>
           <div className="impressum-nav-right">
             <div className="impressum-lang-toggle" role="group" aria-label="Language selection">
@@ -416,7 +420,7 @@ export default function ImpressumView() {
           <div className="impressum-company-field">
             <strong>{lang === 'de' ? 'Sitz & Anschrift' : 'Registered Office & Address'}</strong>
             Bismarckstraße 10-12<br />
-            10625 Berlin, Deutschland
+            10625 Berlin, {lang === 'de' ? 'Deutschland' : 'Germany'}
           </div>
           <div className="impressum-company-field">
             <strong>{lang === 'de' ? 'Handelsregister' : 'Commercial Register'}</strong>
@@ -424,31 +428,30 @@ export default function ImpressumView() {
             HRB 240832 B
           </div>
           <div className="impressum-company-field">
-            <strong>{lang === 'de' ? 'Kontakt' : 'Contact'}</strong>
-            E-Mail: <a href="mailto:hello@123factory.de">hello@123factory.de</a><br />
-            Web: <a href="https://www.123factory.de">www.123factory.de</a>
+            <strong>{lang === 'de' ? 'Umsatzsteuer-ID' : 'VAT ID (§ 27a UStG)'}</strong>
+            DE352200962
           </div>
           <div className="impressum-company-field">
-            <strong>{lang === 'de' ? 'Redaktionell verantwortlich' : 'Content Responsible'}</strong>
-            Eunseo Yi (§ 18 Abs. 2 MStV)<br />
-            Bismarckstraße 10-12, 10625 Berlin
+            <strong>{lang === 'de' ? 'Kontakt & Web' : 'Contact & Web'}</strong>
+            E-Mail: <a href="mailto:hello@123factory.de">hello@123factory.de</a><br />
+            Web: <a href="https://www.123factory.de">www.123factory.de</a>
           </div>
         </div>
 
         {/* Quick jump navigation */}
         <div className={`impressum-quicknav legal-hero-fade ${entered ? 'is-entered' : ''} delay-5`}>
           <a href="#angaben" className="impressum-nav-chip">{lang === 'de' ? '§ 5 DDG Angaben' : 'Provider Details'}</a>
-          <a href="#register" className="impressum-nav-chip">{lang === 'de' ? 'Registereintrag' : 'Register Entry'}</a>
+          <a href="#register" className="impressum-nav-chip">{lang === 'de' ? 'Register & USt-ID' : 'Register & VAT ID'}</a>
           <a href="#verantwortlich" className="impressum-nav-chip">{lang === 'de' ? 'Verantwortlich nach MStV' : 'MStV Responsible'}</a>
           <a href="#dlinfov" className="impressum-nav-chip">{lang === 'de' ? 'DL-InfoV & AGB' : 'DL-InfoV & Terms'}</a>
-          <a href="#streitbeilegung" className="impressum-nav-chip">{lang === 'de' ? 'Streitbeilegung' : 'Dispute Resolution'}</a>
+          <a href="#streitbeilegung" className="impressum-nav-chip">{lang === 'de' ? 'Streitbeilegung (VSBG)' : 'Dispute Resolution'}</a>
           <a href="#haftung" className="impressum-nav-chip">{lang === 'de' ? 'Haftung für Inhalte & Links' : 'Liability Notice'}</a>
           <a href="#urheberrecht" className="impressum-nav-chip">{lang === 'de' ? 'Urheberrecht' : 'Copyright'}</a>
         </div>
 
         {/* Content Body */}
         {lang === 'de' ? (
-          <div className="impressum-content">
+          <div key="de" className="impressum-content">
             <section id="angaben" className="impressum-section legal-scroll-block">
               <h2 className="impressum-sec-title">1. Anbieterkennzeichnung gemäß § 5 Digitale-Dienste-Gesetz (DDG)</h2>
               <p className="impressum-text">
@@ -461,18 +464,22 @@ export default function ImpressumView() {
                 Deutschland
               </p>
               <p className="impressum-text">
-                <strong>Vertreten durch den Geschäftsführer:</strong> Eunseo Yi<br />
+                <strong>Vertreten durch die Geschäftsführung:</strong> Eunseo Yi<br />
                 <strong>E-Mail:</strong> <a href="mailto:hello@123factory.de">hello@123factory.de</a><br />
                 <strong>Internet:</strong> <a href="https://www.123factory.de">https://www.123factory.de</a>
               </p>
             </section>
 
             <section id="register" className="impressum-section legal-scroll-block">
-              <h2 className="impressum-sec-title">2. Handelsregister und Registergericht</h2>
+              <h2 className="impressum-sec-title">2. Handelsregister und Umsatzsteuer-ID</h2>
               <p className="impressum-text">
                 Eintragung im Handelsregister.<br />
                 <strong>Registergericht:</strong> Amtsgericht Charlottenburg (Berlin)<br />
                 <strong>Registernummer:</strong> HRB 240832 B
+              </p>
+              <p className="impressum-text">
+                <strong>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz (UStG):</strong><br />
+                DE352200962
               </p>
             </section>
 
@@ -493,18 +500,14 @@ export default function ImpressumView() {
             <section id="dlinfov" className="impressum-section legal-scroll-block">
               <h2 className="impressum-sec-title">4. Informationen gemäß Dienstleistungs-Informationspflichten-Verordnung (DL-InfoV)</h2>
               <p className="impressum-text">
-                Für die von uns erbrachten Leistungen gelten unsere Allgemeinen Geschäftsbedingungen (AGB). Diese finden Sie unter dem Menüpunkt <Link to="/agb">„AGB“</Link>. Darin ist geregelt, dass deutsches Recht Anwendung findet und, soweit gesetzlich zulässig und wirksam vereinbart, Berlin als Gerichtsstand gilt.
+                Für die von uns erbrachten Leistungen sowie die Nutzung unserer Plattformen gelten ergänzend unsere Allgemeinen Geschäftsbedingungen (AGB). Diese finden Sie unter dem Menüpunkt <Link to="/agb">„AGB“</Link>. Darin ist geregelt, dass deutsches Recht Anwendung findet und, soweit gesetzlich zulässig, Berlin als Gerichtsstand gilt.
               </p>
             </section>
 
             <section id="streitbeilegung" className="impressum-section legal-scroll-block">
-              <h2 className="impressum-sec-title">5. Hinweis zur Verbraucherstreitbeilegung & Online-Streitbeilegung (ODR)</h2>
+              <h2 className="impressum-sec-title">5. Verbraucherstreitbeilegung (§ 36 VSBG)</h2>
               <p className="impressum-text">
-                Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit, die Sie unter folgendem Link erreichen:{' '}
-                <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr</a>.
-              </p>
-              <p className="impressum-text">
-                Unsere E-Mail-Adresse finden Sie oben im Impressum. Die 123 Factory GmbH ist nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+                Die 123 Factory GmbH ist weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle im Sinne des Verbraucherstreitbeilegungsgesetzes (VSBG) teilzunehmen.
               </p>
             </section>
 
@@ -536,7 +539,7 @@ export default function ImpressumView() {
             </section>
           </div>
         ) : (
-          <div className="impressum-content">
+          <div key="en" className="impressum-content">
             <section id="angaben" className="impressum-section legal-scroll-block">
               <h2 className="impressum-sec-title">1. Information pursuant to Section 5 Digital Services Act (DDG)</h2>
               <p className="impressum-text">
@@ -556,11 +559,15 @@ export default function ImpressumView() {
             </section>
 
             <section id="register" className="impressum-section legal-scroll-block">
-              <h2 className="impressum-sec-title">2. Commercial Register & Court of Registration</h2>
+              <h2 className="impressum-sec-title">2. Commercial Register & VAT Identification Number</h2>
               <p className="impressum-text">
                 Registered in the Commercial Register.<br />
                 <strong>Court of Registration:</strong> Amtsgericht Charlottenburg (Berlin)<br />
                 <strong>Registration Number:</strong> HRB 240832 B
+              </p>
+              <p className="impressum-text">
+                <strong>VAT Identification Number pursuant to Section 27a of the German Value Added Tax Act (UStG):</strong><br />
+                DE352200962
               </p>
             </section>
 
@@ -581,18 +588,14 @@ export default function ImpressumView() {
             <section id="dlinfov" className="impressum-section legal-scroll-block">
               <h2 className="impressum-sec-title">4. Information pursuant to the Service Information Ordinance (DL-InfoV)</h2>
               <p className="impressum-text">
-                Our General Terms and Conditions (AGB) apply to services provided by us. You can review them under <Link to="/agb">"AGB"</Link>. These stipulate that German law applies and, where legally permissible and effectively agreed, Berlin serves as the place of jurisdiction.
+                Our General Terms and Conditions (AGB) apply additionally to services and platforms provided by us. You can review them under <Link to="/agb">“AGB”</Link>. These stipulate that German law applies and, where legally permissible, Berlin serves as the place of jurisdiction.
               </p>
             </section>
 
             <section id="streitbeilegung" className="impressum-section legal-scroll-block">
-              <h2 className="impressum-sec-title">5. Consumer Dispute Resolution & Online Dispute Resolution (ODR)</h2>
+              <h2 className="impressum-sec-title">5. Consumer Dispute Resolution (Section 36 VSBG)</h2>
               <p className="impressum-text">
-                The European Commission provides a platform for online dispute resolution (ODR), accessible at:{' '}
-                <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr</a>.
-              </p>
-              <p className="impressum-text">
-                Our email address is stated in the company details above. 123 Factory GmbH is neither willing nor obligated to participate in dispute resolution proceedings before a consumer arbitration board.
+                123 Factory GmbH is neither willing nor obligated to participate in dispute resolution proceedings before a consumer arbitration board within the meaning of the German Consumer Dispute Resolution Act (VSBG).
               </p>
             </section>
 
@@ -624,12 +627,13 @@ export default function ImpressumView() {
 
         {/* Footer Note */}
         <div className="impressum-footer-note legal-scroll-block">
+          <span>{lang === 'de' ? 'Stand: Dezember 2026 · 123 Factory GmbH' : 'Last updated: December 2026 · 123 Factory GmbH'}</span>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="impressum-scroll-top-btn"
           >
-            ↑ Zurück nach oben
+            &uarr; {lang === 'de' ? 'Zurück nach oben' : 'Back to top'}
           </button>
         </div>
       </div>

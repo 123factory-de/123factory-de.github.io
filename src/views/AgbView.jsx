@@ -54,6 +54,8 @@ export default function AgbView() {
           align-items: center;
           justify-content: space-between;
           margin-bottom: 28px;
+          gap: 16px;
+          flex-wrap: wrap;
         }
 
         .agb-back-link {
@@ -72,6 +74,12 @@ export default function AgbView() {
           transform: translateX(-3px);
         }
 
+        .agb-nav-right {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
         .agb-badge {
           display: inline-block;
           font-size: 11px;
@@ -84,6 +92,7 @@ export default function AgbView() {
           padding: 5px 12px;
           border-radius: 4px;
         }
+
         .agb-lang-toggle {
           display: inline-flex;
           background: rgba(255, 255, 255, 0.05);
@@ -91,6 +100,7 @@ export default function AgbView() {
           border-radius: 4px;
           padding: 2px;
         }
+
         .agb-lang-btn {
           background: transparent;
           border: none;
@@ -103,6 +113,7 @@ export default function AgbView() {
           cursor: pointer;
           transition: all 0.2s ease;
         }
+
         .agb-lang-btn.active {
           background: #FFAB00;
           color: #0A0A0C;
@@ -132,22 +143,22 @@ export default function AgbView() {
           border: 1px solid rgba(255, 255, 255, 0.08);
           border-radius: 8px;
           padding: 24px 28px;
-          margin-bottom: 48px;
+          margin-bottom: 40px;
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-          gap: 16px;
+          gap: 18px;
           font-size: 13.5px;
           line-height: 1.6;
-          color: rgba(255, 255, 255, 0.7);
+          color: rgba(255, 255, 255, 0.72);
         }
 
         .agb-company-field strong {
           color: #FFFFFF;
           display: block;
-          font-size: 12px;
-          letter-spacing: 0.04em;
+          font-size: 11.5px;
+          letter-spacing: 0.06em;
           text-transform: uppercase;
-          margin-bottom: 2px;
+          margin-bottom: 3px;
         }
 
         .agb-company-field a {
@@ -159,21 +170,21 @@ export default function AgbView() {
           text-decoration: underline;
         }
 
-        /* Section Navigation Pills */
+        /* Section Navigation Chips */
         .agb-nav-pills {
           display: flex;
-          gap: 12px;
+          gap: 10px;
           margin-bottom: 56px;
           flex-wrap: wrap;
         }
 
         .agb-nav-pill-btn {
-          font-size: 13px;
+          font-size: 12.5px;
           font-weight: 600;
-          color: rgba(255, 255, 255, 0.8);
+          color: rgba(255, 255, 255, 0.78);
           background: rgba(255, 255, 255, 0.04);
           border: 1px solid rgba(255, 255, 255, 0.12);
-          padding: 10px 20px;
+          padding: 8px 16px;
           border-radius: 9999px;
           text-decoration: none;
           transition: all 0.2s ease;
@@ -185,47 +196,28 @@ export default function AgbView() {
           color: #FFAB00;
         }
 
-        /* Part Divider Headline */
-        .agb-part-block {
-          margin-bottom: 64px;
-        }
-
-        .agb-part-header {
-          padding-bottom: 16px;
-          margin-bottom: 32px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .agb-part-kicker {
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: #FFAB00;
-          display: block;
-          margin-bottom: 8px;
-        }
-
-        .agb-part-title {
-          font-family: var(--font-display, 'Space Grotesk', sans-serif);
-          font-size: clamp(24px, 2.5vw, 36px);
-          font-weight: 700;
-          color: #FFFFFF;
-          margin: 0;
-          letter-spacing: -0.02em;
-        }
-
         /* Section Clause Styling */
+        .agb-part-block {
+          margin-bottom: 56px;
+        }
+
         .agb-clause {
-          margin-bottom: 36px;
+          margin-bottom: 40px;
+          padding-bottom: 32px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .agb-clause:last-child {
+          border-bottom: none;
         }
 
         .agb-clause-title {
-          font-size: clamp(17px, 1.25vw, 20px);
+          font-family: var(--font-display, 'Space Grotesk', sans-serif);
+          font-size: clamp(19px, 1.4vw, 23px);
           font-weight: 700;
           color: #FFFFFF;
           margin: 0 0 14px 0;
-          letter-spacing: -0.01em;
+          letter-spacing: -0.015em;
         }
 
         .agb-clause-para {
@@ -233,6 +225,10 @@ export default function AgbView() {
           line-height: 1.75;
           color: rgba(255, 255, 255, 0.72);
           margin: 0 0 14px 0;
+        }
+
+        .agb-clause-para:last-child {
+          margin-bottom: 0;
         }
 
         .agb-clause-para strong {
@@ -257,6 +253,7 @@ export default function AgbView() {
           flex-wrap: wrap;
           gap: 16px;
         }
+
         .agb-scroll-top-btn {
           background: none;
           border: none;
@@ -267,6 +264,7 @@ export default function AgbView() {
           text-decoration: none;
           transition: color 0.2s ease, text-shadow 0.2s ease;
         }
+
         .agb-scroll-top-btn:hover {
           color: #FFC043;
           text-shadow: 0 0 8px rgba(255, 171, 0, 0.6);
@@ -277,12 +275,17 @@ export default function AgbView() {
         {/* Top Navigation */}
         <div className={`agb-top-nav legal-hero-fade ${entered ? 'is-entered' : ''} delay-1`}>
           <Link to="/" className="agb-back-link">
-            <span>&larr;</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
             <span>{lang === 'de' ? 'Zurück zur Startseite' : 'Back to Home'}</span>
           </Link>
-          <div className="agb-lang-toggle" role="group" aria-label="Language selection">
-            <button type="button" className={`agb-lang-btn ${lang === 'de' ? 'active' : ''}`} onClick={() => setLang('de')}>DE</button>
-            <button type="button" className={`agb-lang-btn ${lang === 'en' ? 'active' : ''}`} onClick={() => setLang('en')}>EN</button>
+          <div className="agb-nav-right">
+            <div className="agb-lang-toggle" role="group" aria-label="Language selection">
+              <button type="button" className={`agb-lang-btn ${lang === 'de' ? 'active' : ''}`} onClick={() => setLang('de')}>DE</button>
+              <button type="button" className={`agb-lang-btn ${lang === 'en' ? 'active' : ''}`} onClick={() => setLang('en')}>EN</button>
+            </div>
+            <span className="agb-badge">AGB / GTC</span>
           </div>
         </div>
 
@@ -292,8 +295,8 @@ export default function AgbView() {
         </h1>
         <p className={`agb-sub-synopsis legal-hero-fade ${entered ? 'is-entered' : ''} delay-3`}>
           {lang === 'de'
-            ? 'Allgemeine Geschäftsbedingungen (AGB) und Mandatsbedingungen der 123 Factory GmbH.'
-            : 'General Terms and Conditions (AGB) and Terms of Mandate of 123 Factory GmbH. Provided as a non-binding English translation for convenience — the German version is legally binding.'}
+            ? 'Allgemeine Geschäfts- und Nutzungsbedingungen (AGB) der 123 Factory GmbH für Webangebote, Innovationsplattformen sowie Beratungs- und Accelerationsprogramme.'
+            : 'General Terms and Conditions (GTC) of 123 Factory GmbH for web offerings, innovation platforms, and venture acceleration & corporate innovation services. (Non-binding convenience translation — the German version is legally binding.)'}
         </p>
 
         {/* Company Identification Box */}
@@ -303,578 +306,296 @@ export default function AgbView() {
             123 Factory GmbH
           </div>
           <div className="agb-company-field">
-            <strong>{lang === 'de' ? 'Anschrift' : 'Address'}</strong>
-            Bismarckstraße 10-12, 10625 Berlin
-          </div>
-          <div className="agb-company-field">
-            <strong>{lang === 'de' ? 'Registergericht & HRB' : 'Commercial Register'}</strong>
-            Amtsgericht Charlottenburg, <span style={{ whiteSpace: 'nowrap' }}>HRB 240832 B</span>
-          </div>
-          <div className="agb-company-field">
             <strong>{lang === 'de' ? 'Geschäftsführung' : 'Managing Director'}</strong>
             Eunseo Yi
           </div>
           <div className="agb-company-field">
-            <strong>{lang === 'de' ? 'Kontakt' : 'Contact'}</strong>
-            <a href="mailto:hello@123factory.de">hello@123factory.de</a>
+            <strong>{lang === 'de' ? 'Anschrift' : 'Address'}</strong>
+            Bismarckstraße 10-12<br />
+            10625 Berlin, {lang === 'de' ? 'Deutschland' : 'Germany'}
           </div>
           <div className="agb-company-field">
-            <strong>{lang === 'de' ? 'Webseite' : 'Website'}</strong>
+            <strong>{lang === 'de' ? 'Handelsregister' : 'Commercial Register'}</strong>
+            Amtsgericht Charlottenburg<br />
+            HRB 240832 B
+          </div>
+          <div className="agb-company-field">
+            <strong>{lang === 'de' ? 'Umsatzsteuer-ID' : 'VAT ID (§ 27a UStG)'}</strong>
+            DE352200962
+          </div>
+          <div className="agb-company-field">
+            <strong>{lang === 'de' ? 'Kontakt & Web' : 'Contact & Web'}</strong>
+            <a href="mailto:hello@123factory.de">hello@123factory.de</a><br />
             <a href="https://www.123factory.de" target="_blank" rel="noopener noreferrer">www.123factory.de</a>
           </div>
         </div>
 
         {/* Quick Anchor Navigation */}
         <div className={`agb-nav-pills legal-hero-fade ${entered ? 'is-entered' : ''} delay-5`}>
-          <a href="#teil-1" className="agb-nav-pill-btn">
-            {lang === 'de' ? 'Teil 1: AGB für Endkunden' : 'Part 1: General Terms for End Customers'} &darr;
-          </a>
-          <a href="#teil-2" className="agb-nav-pill-btn">
-            {lang === 'de' ? 'Teil 2: Mandatsbedingungen für Kunden' : 'Part 2: Terms of Mandate for Clients'} &darr;
-          </a>
+          <a href="#geltungsbereich" className="agb-nav-pill-btn">{lang === 'de' ? '§ 1 Geltungsbereich' : '§ 1 Scope'}</a>
+          <a href="#leistungen" className="agb-nav-pill-btn">{lang === 'de' ? '§ 2 Leistungen' : '§ 2 Services'}</a>
+          <a href="#vertragsschluss" className="agb-nav-pill-btn">{lang === 'de' ? '§ 3 Vertragsschluss' : '§ 3 Contract Formation'}</a>
+          <a href="#nutzungsrechte" className="agb-nav-pill-btn">{lang === 'de' ? '§ 4 Nutzungsrechte' : '§ 4 IP & Usage Rights'}</a>
+          <a href="#pflichten" className="agb-nav-pill-btn">{lang === 'de' ? '§ 5 Mitwirkung & Pflichten' : '§ 5 User Obligations'}</a>
+          <a href="#verguetung" className="agb-nav-pill-btn">{lang === 'de' ? '§ 6 Vergütung' : '§ 6 Remuneration'}</a>
+          <a href="#haftung" className="agb-nav-pill-btn">{lang === 'de' ? '§ 7 Haftung' : '§ 7 Liability'}</a>
+          <a href="#vertraulichkeit" className="agb-nav-pill-btn">{lang === 'de' ? '§ 8 Vertraulichkeit & Datenschutz' : '§ 8 Confidentiality & Privacy'}</a>
+          <a href="#schlussbestimmungen" className="agb-nav-pill-btn">{lang === 'de' ? '§ 9 Schlussbestimmungen' : '§ 9 Final Provisions'}</a>
         </div>
 
         {lang === 'de' ? (
-          <div key="de">
-            {/* ================================================================ */}
-            {/* TEIL 1: AGB FÜR ENDKUNDEN                                        */}
-            {/* ================================================================ */}
-            <section id="teil-1" className="agb-part-block">
-              <div className="agb-part-header legal-scroll-block">
-                <span className="agb-part-kicker">Teil 1</span>
-                <h2 className="agb-part-title">
-                  Allgemeine Geschäftsbedingungen (AGB) für Endkunden
-                </h2>
-              </div>
+          <section key="de" className="agb-part-block">
+            <div id="geltungsbereich" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 1 Geltungsbereich und Anbieter</h2>
+              <p className="agb-clause-para">
+                (1) Diese Allgemeinen Geschäftsbedingungen (nachfolgend „AGB“) regeln die Nutzung des Online-Angebots der <strong>123 Factory GmbH</strong>, Bismarckstraße 10-12, 10625 Berlin (nachfolgend „123 Factory“) unter <a href="https://www.123factory.de" target="_blank" rel="noopener noreferrer">www.123factory.de</a> einschließlich zugehöriger Subdomains und digitaler Informationsplattformen (insbesondere Funding DB und Open Innovation Hub) sowie die Erbringung von Innovations-, Venture-Building-, Markteintritts- und Beratungsleistungen gegenüber Startups, Unternehmen und institutionellen Partnern (nachfolgend „Nutzer“ bzw. „Auftraggeber“).
+              </p>
+              <p className="agb-clause-para">
+                (2) Unsere Programme, Plattformen und Beratungsleistungen richten sich vorrangig an Unternehmer im Sinne des § 14 BGB (Startups, Kapitalgesellschaften, Konzerne, Forschungseinrichtungen), juristische Personen des öffentlichen Rechts und öffentlich-rechtliche Sondervermögen. Soweit im Einzelfall natürliche Personen als Verbraucher (§ 13 BGB) unser Online-Angebot nutzen, bleiben zwingende gesetzliche Verbraucherschutzvorschriften unberührt.
+              </p>
+              <p className="agb-clause-para">
+                (3) Abweichende, entgegenstehende oder ergänzende Allgemeine Geschäftsbedingungen des Auftraggebers werden nur dann und insoweit Vertragsbestandteil, als 123 Factory ihrer Geltung ausdrücklich in Textform zugestimmt hat. Individuelle Projekt-, Programm- oder Kooperationsverträge haben stets Vorrang vor diesen AGB.
+              </p>
+            </div>
 
-              {/* § 1 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 1 Geltungsbereich, Begriffsbestimmung</h3>
-                <p className="agb-clause-para">
-                  (1) Diese AGB bilden die Grundlage für die Bereitstellung der technischen Infrastruktur zur Kommunikation und Abwicklung des Vertragsverhältnisses zwischen den Rechtsanwälten und Nutzern durch die 123 Factory GmbH (nachfolgend „123factory“) mittels des Webangebotes unter <a href="https://www.123factory.de" target="_blank" rel="noopener noreferrer">www.123factory.de</a> (nachfolgend „Webseite“). Diese AGB regeln nur das Verhältnis zwischen dem Nutzer und 123factory. Hinsichtlich der Rechtsberatungsleistung von Rechtsanwälten gelten ausdrücklich ergänzend die Mandatsbestimmungen.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Die AGB können auf der Webseite jederzeit auf der Detailseite „AGB“ eingesehen werden. Dort besteht die Möglichkeit, die AGB zu speichern oder auszudrucken.
-                </p>
-                <p className="agb-clause-para">
-                  (3) Abweichende Bedingungen akzeptiert 123factory nicht. Dies gilt auch, wenn 123factory der Einbeziehung nicht ausdrücklich widerspricht.
-                </p>
-              </div>
+            <div id="leistungen" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 2 Leistungsgegenstand</h2>
+              <p className="agb-clause-para">
+                (1) 123 Factory agiert als grenzüberschreitendes Venture-Studio, Startup-Accelerator und Corporate-Innovation-Partner zwischen Europa (insbesondere Deutschland) und Asien (insbesondere Republik Korea). Das Leistungsspektrum umfasst insbesondere:
+              </p>
+              <p className="agb-clause-para">
+                a) die unentgeltliche Bereitstellung von Unternehmens-, Portfolio- und Ökosystem-Informationen auf der Website,<br />
+                b) den Betrieb digitaler Informations- und Rechercheplattformen zu öffentlichen Förderprogrammen (Funding DB) sowie unternehmerischen Innovationsausschreibungen (Open Innovation Hub),<br />
+                c) die Konzeption und Durchführung von Markteintritts-, Validierungs-, Scouting-, Matchmaking-, PoC- und Accelerationsprogrammen auf Grundlage gesonderter Einzelvereinbarungen.
+              </p>
+              <p className="agb-clause-para">
+                (2) 123 Factory erbringt <strong>keine Rechts- oder Steuerberatungsleistungen</strong> im Sinne des Rechtsdienstleistungsgesetzes (RDG) oder des Steuerberatungsgesetzes (StBerG) sowie keine erlaubnispflichtigen Finanz- oder Wertpapierdienstleistungen. Soweit im Rahmen von Programmen auf rechtliche, regulatorische oder steuerliche Rahmenbedingungen hingewiesen wird, handelt es sich ausschließlich um allgemeine betriebswirtschaftliche Orientierungshinweise; eine Einzelfallprüfung erfolgt bei Bedarf ausschließlich durch entsprechend zugelassene Kooperationskanzleien auf Basis eigener Mandatsverhältnisse.
+              </p>
+              <p className="agb-clause-para">
+                (3) Soweit 123 Factory unentgeltliche digitale Dienste oder Informationen bereitstellt, besteht kein Anspruch auf deren dauerhafte Verfügbarkeit, Vollständigkeit oder Aktualität. 123 Factory ist berechtigt, unentgeltliche Angebote jederzeit zu ändern, einzuschränken oder einzustellen.
+              </p>
+            </div>
 
-              {/* § 2 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 2 Vertragsschluss</h3>
-                <p className="agb-clause-para">
-                  (1) Um die Angebote von 123factory nutzen zu können, ist das Ausfüllen des Anmeldeformulars unter Angabe der Kontaktdaten sowie die Zustimmung zu den vorliegenden AGB erforderlich.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Für den Fall, dass der Nutzer das Anmeldeformular auf der Webseite ausfüllt, gilt dass er mit dem Abschluss des Checkouts ein verbindliches Angebot zum Abschluss eines Nutzungsvertrages über die Angebote von 123factory abgibt. Vor dem Abschicken des Anmeldeformulars kann der Nutzer seine Angaben jederzeit ändern und einsehen. Der Nutzungsvertrag kommt durch das Versenden einer Bestätigungs-E-Mail von 123factory zustande. 123factory behält sich ausdrücklich vor, weiterführende Informationen und Unterlagen beim Nutzer abzufragen und Anfragen ohne Angabe von Gründen abzulehnen.
-                </p>
-                <p className="agb-clause-para">
-                  (3) In anderen Fällen kommt der Vertrag in der Regel mit schriftlicher oder mündlicher Einwilligung des Kunden zustande.
-                </p>
-              </div>
+            <div id="vertragsschluss" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 3 Vertragsschluss bei Programmen und Beratungsleistungen</h2>
+              <p className="agb-clause-para">
+                (1) Die Darstellung von Leistungen, Programmen und Kooperationsformaten auf dieser Website stellt kein rechtlich bindendes Angebot dar, sondern eine unverbindliche Aufforderung zur Kontaktaufnahme (invitatio ad offerendum).
+              </p>
+              <p className="agb-clause-para">
+                (2) Ein kostenpflichtiges Beratungs-, Projekt- oder Programmverhältnis kommt ausschließlich durch ein individuelles Angebot von 123 Factory und dessen Annahme durch den Auftraggeber in Text- oder Schriftform bzw. durch Unterzeichnung eines gesonderten Projekt- oder Kooperationsvertrages zustande.
+              </p>
+              <p className="agb-clause-para">
+                (3) Soweit 123 Factory Beratungs- oder Unterstützungsleistungen erbringt, handelt es sich — sofern nicht ausdrücklich schriftlich etwas anderes vereinbart ist — um Dienstleistungen im Sinne der §§ 611 ff. BGB. Die Erzielung eines bestimmten wirtschaftlichen Erfolges (etwa der Erhalt öffentlicher Fördermittel, der Abschluss von Pilotverträgen oder eine Finanzierungsrunde) wird nicht geschuldet.
+              </p>
+            </div>
 
-              {/* § 3 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 3 Leistungen von 123factory</h3>
-                <p className="agb-clause-para">
-                  (1) Mit Beginn der Mitgliedschaft gewährt 123factory dem Nutzer einen sofortigen Zugriff auf das gesamte System. Die Leistungen sind in den Produktblättern von 123factory umfassend und abschließend umschrieben.
-                </p>
-                <p className="agb-clause-para">
-                  (2) 123factory erbringt keinerlei Rechtsberatungsleistungen und stellt mittels der Webseite lediglich eine Plattform zur Verfügung, um den Abschluss eines Rechtsberatungsvertrages zwischen Nutzer und Rechtsanwalt zu vermitteln und diesen technisch abzuwickeln.
-                </p>
-                <p className="agb-clause-para">
-                  (3) Sofern 123factory dem Nutzer kostenlose Leistungen zur Verfügung stellt, so ist 123factory im Zweifel berechtigt, diese Leistungen jederzeit abzustellen. Ein Anspruch des Nutzers auf diese kostenlose Leistung besteht auch nach mehrmaliger Zuverfügungstellung durch 123factory nicht.
-                </p>
-                <p className="agb-clause-para">
-                  (4) 123factory ist berechtigt, den Zugang zu einzelnen Inhalten zu sperren oder Inhalte zu löschen, sofern ein begründeter Verdacht auf eine missbräuchliche Nutzung besteht oder Drittrechte potentiell verletzt werden können. Ferner können Nutzer mit sofortiger Wirkung von der Nutzung ausgeschlossen werden, wenn der Nutzer wesentliche Pflichten oder geltende Gesetze verletzt.
-                </p>
-              </div>
+            <div id="nutzungsrechte" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 4 Nutzungsrechte und Geistiges Eigentum</h2>
+              <p className="agb-clause-para">
+                (1) Sämtliche auf der Website und den zugehörigen Plattformen veröffentlichten Inhalte, Texte, Analysen, Datenbanken, Grafiken, Logos und Konzepte unterliegen dem Urheberrecht, Markenrecht sowie ggf. dem Datenbankschutzrecht der 123 Factory GmbH oder der jeweiligen Rechteinhaber.
+              </p>
+              <p className="agb-clause-para">
+                (2) Das automatisierte Auslesen, Scraping, systematische Kopieren oder die kommerzielle Weiterverbreitung von Inhalten und Datenbankeinträgen (insbesondere aus der Funding DB oder dem Open Innovation Hub) ohne vorherige ausdrückliche Zustimmung von 123 Factory in Textform ist untersagt.
+              </p>
+              <p className="agb-clause-para">
+                (3) An im Rahmen individueller Beratungs- oder Programmverträge erstellten Unterlagen erhält der Auftraggeber — vorbehaltlich vollständiger Zahlung einer vereinbarten Vergütung und sofern einzelvertraglich nichts Abweichendes geregelt ist — ein einfaches, nicht übertragbares Nutzungsrecht für eigene interne Geschäftszwecke.
+              </p>
+            </div>
 
-              {/* § 4 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 4 Rechte und Pflichten des Nutzers</h3>
-                <p className="agb-clause-para">
-                  (1) Der Nutzer verpflichtet sich, sämtliche Informationen und Dokumente stets vollständig und korrekt zu überlassen. Die Nutzung der Angebote von 123factory ist nur unbeschränkt geschäftsfähigen natürlichen Personen gestattet.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Der Nutzer stellt 123factory von allen Ansprüchen Dritter aus einer Drittrechtsverletzung (z.B. Datenschutz- und Persönlichkeitsrechtsverletzungen), die gegen 123factory im Zusammenhang mit der Nutzung der Angebote von 123factory durch den Nutzer erhoben werden, auf erstes Anfordern hin frei. Der Nutzer hat eine ihm bekannt werdende Erhebung von Ansprüchen Dritter, die im Zusammenhang mit der Nutzung der Angebote von 123factory steht, unverzüglich mitzuteilen. 123factory ist berechtigt, selbst geeignete Maßnahmen zur Abwehr von Ansprüchen Dritter oder zur Rechtsverfolgung vorzunehmen. Die Freistellung beinhaltet auch den Ersatz angemessener Kosten, die 123factory durch eine Rechtsverfolgung/-verteidigung entstehen bzw. entstanden sind.
-                </p>
-              </div>
+            <div id="pflichten" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 5 Mitwirkungspflichten und Verantwortlichkeit des Nutzers</h2>
+              <p className="agb-clause-para">
+                (1) Bei Bewerbungen für Programme, Projektanfragen oder Kooperationsgesprächen verpflichtet sich der Nutzer bzw. Auftraggeber, wahrheitsgemäße und vollständige Angaben zu machen sowie erforderliche Mitwirkungsleistungen rechtzeitig zu erbringen.
+              </p>
+              <p className="agb-clause-para">
+                (2) Der Nutzer sichert zu, dass von ihm übermittelte Unterlagen (z. B. Pitch-Decks, Unternehmensdaten, Logos oder technische Beschreibungen) frei von Rechten Dritter sind, die einer vertragsgemäßen Verwendung im Rahmen der angefragten Prüfung oder des vereinbarten Matchmakings entgegenstehen. Der Nutzer stellt 123 Factory von sämtlichen begründeten Ansprüchen Dritter frei, die auf einer schuldhaften Verletzung dieser Pflicht beruhen.
+              </p>
+            </div>
 
-              {/* § 5 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 5 Zahlungsbedingungen</h3>
-                <p className="agb-clause-para">
-                  (1) Die innerhalb der Webseite aufgeführten Preise stellen Endpreise dar. Sie beinhalten im Zweifel alle Preisbestandteile einschließlich etwaig anfallender Steuern.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Das vereinbarte Entgelt ist eine Pauschale und ist mit der Übermittlung der Bestätigungs-E-Mail (§ 2 Abs. 2) fällig und wird über den gewählten Bezahlweg im Voraus belastet.
-                </p>
-                <p className="agb-clause-para">
-                  (3) Zahlt der Nutzer den Gesamtbetrag an den von ihm gebuchten Anwalt, bewirkt er gleichzeitig mit befreiender Wirkung auch die Leistung gegenüber 123factory.
-                </p>
-                <p className="agb-clause-para">
-                  (4) Wird als Zahlungsbedingung PayPal oder Überweisung angeboten, so zahlt der Nutzer den jährlichen Beitrag der 123factory-Clubmitgliedschaft mit befreiender Wirkung an den gebuchten Partneranwalt von 123factory.
-                </p>
-              </div>
+            <div id="verguetung" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 6 Vergütung und Zahlungsbedingungen</h2>
+              <p className="agb-clause-para">
+                (1) Der rein informative Abruf dieser Website ist kostenfrei.
+              </p>
+              <p className="agb-clause-para">
+                (2) Für kostenpflichtige Beratungs-, Programm- oder Innovationsleistungen gelten die im jeweiligen Einzelangebot bzw. Projektvertrag vereinbarten Vergütungen. Gegenüber Unternehmern verstehen sich alle Preisangaben zuzüglich der jeweils geltenden gesetzlichen Umsatzsteuer, soweit diese anfällt.
+              </p>
+              <p className="agb-clause-para">
+                (3) Sofern im Einzelvertrag nichts anderes vereinbart ist, sind Rechnungen innerhalb von vierzehn (14) Tagen ab Rechnungszugang ohne Abzug zur Zahlung fällig. Eine Aufrechnung gegen Forderungen von 123 Factory ist nur mit unbestrittenen oder rechtskräftig festgestellten Gegenforderungen zulässig.
+              </p>
+            </div>
 
-              {/* § 6 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 6 Kündigung</h3>
-                <p className="agb-clause-para">
-                  (1) Sowohl der Nutzer als auch 123factory sind berechtigt, den Nutzungsvertrag jederzeit mit einer Frist von einem (1) Monat zu kündigen.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Eine Kündigung des Nutzungsvertrages bedeutet jedoch zugleich eine Kündigung des Beratervertrags.
-                </p>
-              </div>
+            <div id="haftung" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 7 Haftung</h2>
+              <p className="agb-clause-para">
+                (1) 123 Factory haftet unbeschränkt für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit, die auf einer vorsätzlichen oder fahrlässigen Pflichtverletzung beruhen, sowie für sonstige Schäden, die auf Vorsatz, grober Fahrlässigkeit oder Arglist beruhen. Ebenso unberührt bleibt die zwingende gesetzliche Haftung (z. B. nach dem Produkthaftungsgesetz) sowie die Haftung bei Übernahme einer ausdrücklichen Garantie.
+              </p>
+              <p className="agb-clause-para">
+                (2) Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten, deren Erfüllung die ordnungsgemäße Durchführung des Vertrages überhaupt erst ermöglicht und auf deren Einhaltung der Vertragspartner regelmäßig vertrauen darf (Kardinalpflichten), ist die Haftung von 123 Factory der Höhe nach auf den bei Vertragsschluss vorhersehbaren, vertragstypischen Schaden begrenzt.
+              </p>
+              <p className="agb-clause-para">
+                (3) Im Übrigen ist eine Haftung für leichte Fahrlässigkeit — insbesondere auch im Zusammenhang mit unentgeltlich bereitgestellten Informationen auf der Website oder in Förder- und Ausschreibungsübersichten — ausgeschlossen.
+              </p>
+              <p className="agb-clause-para">
+                (4) Die vorstehenden Haftungsbeschränkungen gelten gleichermaßen zugunsten der gesetzlichen Vertreter, Mitarbeitenden und Erfüllungsgehilfen von 123 Factory.
+              </p>
+            </div>
 
-              {/* § 7 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 7 Haftung</h3>
-                <p className="agb-clause-para">
-                  (1) 123factory haftet uneingeschränkt für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit, die auf einer vorsätzlichen oder fahrlässigen Pflichtverletzung beruhen sowie für sonstige Schäden, die auf einer vorsätzlichen oder grob fahrlässigen Pflichtverletzung sowie Arglist beruhen. Darüber hinaus haftet 123factory uneingeschränkt für Schäden, die von der Haftung nach zwingenden gesetzlichen Vorschriften, wie dem Produkthaftungsgesetz, umfasst werden sowie im Fall der Übernahme von Garantien.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Für solche Schäden, die nicht von § 7 Abs. 1 erfasst und die durch einfache oder leichte Fahrlässigkeit verursacht werden, haftet 123factory nur, soweit diese Fahrlässigkeit die Verletzung von Vertragspflichten betrifft, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung der Nutzer regelmäßig vertrauen darf (sog. Kardinalpflichten). Dabei beschränkt sich die Haftung von 123factory auf die vertragstypischen vorhersehbaren Schäden.
-                </p>
-                <p className="agb-clause-para">
-                  (3) Die vorstehenden Regelungen gelten auch zugunsten der Mitarbeiter, Vertreter und Erfüllungsgehilfen von 123factory.
-                </p>
-                <p className="agb-clause-para">
-                  (4) 123factory haftet ausdrücklich nicht für Beratungsfehler der vermittelten Rechtsanwälte. 123factory wird zu keinem Zeitpunkt Vertragspartei des Rechtsberatungsvertrages zwischen Nutzer und Rechtsanwalt.
-                </p>
-              </div>
+            <div id="vertraulichkeit" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 8 Vertraulichkeit und Datenschutz</h2>
+              <p className="agb-clause-para">
+                (1) Die Parteien behandeln nicht öffentlich bekannte geschäftliche, technische und strategische Informationen, die ihnen im Rahmen einer Vertragsanbahnung oder Zusammenarbeit zugänglich gemacht werden, vertraulich. Eine Weitergabe von Startup- oder Projektunterlagen an potenzielle Corporate- oder Investorenpartner im Rahmen von Scouting- oder Matchmaking-Mandaten erfolgt nur im vereinbarten Umfang bzw. mit Einverständnis des jeweiligen Unternehmens.
+              </p>
+              <p className="agb-clause-para">
+                (2) Informationen zur Verarbeitung personenbezogener Daten gemäß der Datenschutz-Grundverordnung (DSGVO) entnehmen Sie bitte unserer <Link to="/datenschutz">Datenschutzerklärung</Link>.
+              </p>
+            </div>
 
-              {/* § 8 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 8 Schlussbestimmungen</h3>
-                <p className="agb-clause-para">
-                  (1) 123factory ist berechtigt, diese AGB jederzeit zu ändern. Im Falle einer Änderung der AGB wird der Nutzer hierüber schriftlich, per E-Mail oder in ähnlicher Form (z.B. durch eine Benachrichtigung beim Login) in Kenntnis gesetzt. Die Zustimmung zu den Änderungen gilt dabei als erteilt, sofern der Nutzer der Änderung der AGB nicht binnen vier (4) Wochen nach Zugang der Änderungsmitteilung widerspricht. 123factory wird den Nutzer zusammen mit der Änderungsmitteilung nochmals ausdrücklich auf diese Folge eines unterlassenen Widerspruchs hinweisen. Für den Fall, dass der Nutzer seine Zustimmung zu den Änderungen verweigert, wird das Vertragsverhältnis noch bis zur Fertigstellung der aktuellen Anfrage zu den bisherigen Bedingungen fortgeführt. Eine erneute Nutzung wird dem Nutzer anschließend jedoch nur noch zu den jeweils aktuellen AGB angeboten.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Es gilt das Recht der Bundesrepublik Deutschland. Die Vertragssprache ist Deutsch.
-                </p>
-                <p className="agb-clause-para">
-                  (3) 123factory ist berechtigt, alle in den Anwendungsbereich dieser AGB fallenden Rechte und Pflichten ganz oder teilweise mit befreiender Wirkung auf einen Dritten zu übertragen. Der Nutzer stimmt einer solchen Vertragsübernahme hiermit bereits jetzt zu. Für den Fall, dass 123factory von dieser Übertragungsmöglichkeit Gebrauch macht, steht dem Nutzer das Recht zu, den Vertrag zu kündigen.
-                </p>
-                <p className="agb-clause-para">
-                  (4) Sämtliche Änderungen oder Ergänzungen der AGB bedürfen der Textform. Das Textformerfordernis gilt auch für die Aufhebung des Schriftformerfordernisses selbst.
-                </p>
-                <p className="agb-clause-para">
-                  (5) Der Nutzer ist nicht berechtigt, gegenüber Forderungen von 123factory aufzurechnen, es sei denn, sie sind rechtskräftig festgestellt oder unbestritten.
-                </p>
-                <p className="agb-clause-para">
-                  (6) Sofern es sich bei dem Nutzer um einen Kaufmann, eine juristische Person des öffentlichen Rechts oder um ein öffentlich-rechtliches Sondervermögen handelt, ist Gerichtsstand für alle Streitigkeiten aus dem Vertragsverhältnis der Sitz von 123factory. Erfüllungsort ist der Sitz von 123factory. Hat der Nutzer keinen allgemeinen Gerichtsstand in Deutschland oder in einem anderen EU-Mitgliedstaat oder hat der Nutzer seinen Wohnsitz nach Wirksamwerden dieser AGB in ein Land außerhalb der EU verlegt oder ist sein Wohnsitz oder gewöhnlicher Aufenthaltsort im Zeitpunkt der Klageerhebung nicht bekannt, ist ausschließlicher Gerichtsstand für sämtliche Streitigkeiten aus diesem Vertrag der Geschäftssitz von 123factory.
-                </p>
-                <p className="agb-clause-para">
-                  (7) Zur alternativen außergerichtlichen Beilegung von Streitigkeiten über im Internet abgeschlossene Kauf- und Dienstleistungsverträge zwischen Verbrauchern und Unternehmen hat die Europäische Kommission eine europäische Online-Streitbeilegungsplattform eingerichtet: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr</a>. Wir nehmen an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle nicht teil.
-                </p>
-                <p className="agb-clause-para">
-                  (8) Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die Wirksamkeit der restlichen Bestimmungen davon unberührt. Die unwirksame Bestimmung ist sodann durch eine Regelung zu ersetzen, die der wirtschaftlichen Zielsetzung der Parteien am nächsten kommt. Entsprechendes gilt, wenn diese AGB Lücken enthalten.
-                </p>
-              </div>
-            </section>
-
-            {/* ================================================================ */}
-            {/* TEIL 2: MANDATSBEDINGUNGEN FÜR KUNDEN                            */}
-            {/* ================================================================ */}
-            <section id="teil-2" className="agb-part-block">
-              <div className="agb-part-header legal-scroll-block">
-                <span className="agb-part-kicker">Teil 2</span>
-                <h2 className="agb-part-title">
-                  Mandatsbedingungen für Kunden
-                </h2>
-              </div>
-
-              {/* Mandat § 1 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 1 Geltungsbereich</h3>
-                <p className="agb-clause-para">
-                  (1) Diese Mandatsbedingungen gelten für alle rechtsgeschäftlichen Erklärungen und Verträge, deren Gegenstand die Erteilung von Rat und Auskünften durch den Rechtsanwalt an den Mandanten einschließlich etwaiger Geschäftsbesorgung und Prozessführung ist.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Geschäftsbedingungen der Mandanten finden nur Anwendung, wenn dies ausdrücklich schriftlich vereinbart wurde.
-                </p>
-              </div>
-
-              {/* Mandat § 2 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 2 Vertragsgegenstand / Leistungsumfang</h3>
-                <p className="agb-clause-para">
-                  (1) Gegenstand des Auftrags ist die im Rahmen der Beauftragung vereinbarte Tätigkeit, nicht die Erzielung eines bestimmten rechtlichen oder wirtschaftlichen Erfolges.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Der Rechtsanwalt führt alle Aufträge sorgfältig unter Beachtung der für ihn geltenden Berufsordnungen und Standesrichtlinien und stets auf die individuelle Situation und die Bedürfnisse des Mandanten bezogen durch.
-                </p>
-                <p className="agb-clause-para">
-                  (3) Der Rechtsanwalt ist verpflichtet, im Rahmen seiner Auftragsdurchführung die tatsächliche, wirtschaftliche und rechtliche Situation des Mandanten richtig und im notwendigen Umfang wiederzugeben. Dabei ist er berechtigt, die von dem Mandanten genannten Tatsachen, insbesondere Zahlenangaben, als richtig zugrunde zu legen. Entsprechend von Dritten oder von dem Mandanten gelieferte Daten werden nur auf Plausibilität überprüft.
-                </p>
-              </div>
-
-              {/* Mandat § 3 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 3 Schweigepflicht / Datenschutz</h3>
-                <p className="agb-clause-para">
-                  (1) Der Rechtsanwalt ist zeitlich unbegrenzt verpflichtet, über alle Informationen oder Geschäfts- und Betriebsgeheimnisse des Mandanten, die ihm im Zusammenhang mit dem Auftrag bekannt werden, Stillschweigen zu wahren. Die Weitergabe an nicht mit der Durchführung des Auftrags beschäftigte Dritte darf nur mit Einwilligung des Mandanten erfolgen. Die <strong>123 Factory GmbH, Bismarckstraße 10-12, 10625 Berlin</strong> (vormals 123 Factory UG) ist mit der Durchführung des Auftrages, insbesondere als technischer Dienstleister, betraut und damit kein Dritter im Sinne dieser Bestimmung. Der Mandant befreit den Rechtsanwalt im Verhältnis zu 123factory zum Zwecke der technischen Abwicklung dennoch ausdrücklich von seiner Verschwiegenheitspflicht.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Andere Partneranwälte von 123factory, die während Krankheit oder Urlaub des Rechtsanwalts Vertretungsleistungen übernehmen, gelten ebenfalls nicht als Dritter im Sinne dieser Regelung. Der Mandant befreit den Rechtsanwalt im Verhältnis zu anderen Partneranwälten von 123factory zum Zwecke der Vertretung des Rechtsanwalts ausdrücklich von seiner Verschwiegenheitspflicht.
-                </p>
-                <p className="agb-clause-para">
-                  (3) Der Rechtsanwalt ist befugt, im Rahmen der Zweckbestimmung des Auftrags die ihm anvertrauten personenbezogenen Daten des Mandanten unter Beachtung der Datenschutzbestimmungen zu verarbeiten oder durch Dritte verarbeiten zu lassen.
-                </p>
-              </div>
-
-              {/* Mandat § 4 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 4 Mitwirkungspflichten des Mandanten</h3>
-                <p className="agb-clause-para">
-                  Der Mandant ist verpflichtet, den Rechtsanwalt nach Kräften zu unterstützen und in seiner Sphäre alle zur ordnungsgemäßen Auftragsausführung notwendigen Voraussetzungen zu schaffen; insbesondere hat der Mandant alle für die Auftragsdurchführung notwendigen oder bedeutsamen Informationen rechtzeitig, ggf. auf Verlangen schriftlich, zur Verfügung zu stellen.
-                </p>
-              </div>
-
-              {/* Mandat § 5 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 5 Vergütung / Haftung</h3>
-                <p className="agb-clause-para">
-                  (1) Die Vergütung des Rechtsanwalts richtet sich nach dem im Zeitpunkt des Vertragsschlusses genannten Honorar, sofern nicht im Einzelfall eine abweichende Vereinbarung getroffen wird.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Alle Honorarforderungen sind im Voraus zur Zahlung fällig. Auf Honorarforderungen sind Leistungen an Erfüllung Statt und erfüllungshalber ausgeschlossen. Eine Aufrechnung gegen Forderungen des Rechtsanwalts ist nur mit unbestrittenen oder rechtskräftig festgestellten Forderungen zulässig.
-                </p>
-                <p className="agb-clause-para">
-                  (3) Die Haftung des Rechtsanwalts für Schäden, die auf einfacher Fahrlässigkeit beruhen, wird auf 250.000,00 EUR begrenzt.
-                </p>
-                <p className="agb-clause-para">
-                  (4) Die Parteien verpflichten sich zur gegenseitigen Loyalität. Sie informieren sich unverzüglich wechselseitig über alle Umstände, die im Verlauf der Auftragsdurchführung auftreten und die Bearbeitung beeinflussen können.
-                </p>
-              </div>
-
-              {/* Mandat § 6 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 6 Kündigung</h3>
-                <p className="agb-clause-para">
-                  (1) Soweit nichts anderes vereinbart ist, kann das Vertragsverhältnis von dem Mandanten jederzeit gekündigt werden.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Das Kündigungsrecht steht auch dem Rechtsanwalt zu, wobei eine Beendigung des Mandats nicht zur Unzeit erfolgen darf, es sei denn, das für die Bearbeitung des übertragenen Mandats notwendige Vertrauensverhältnis ist nachhaltig gestört.
-                </p>
-                <p className="agb-clause-para">
-                  (3) Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.
-                </p>
-              </div>
-
-              {/* Mandat § 7 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 7 Ausscheiden als Partneranwalt</h3>
-                <p className="agb-clause-para">
-                  (1) Der Mandant ist mit der Übertragung des Mandats und der damit verbundenen Weitergabe seiner Daten an einen anderen Partneranwalt von 123factory einverstanden. Der Mandant entbindet den Rechtsanwalt zum Zwecke der Übertragung des Mandats ausdrücklich von seiner Schweigepflicht.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Sollte ein Anwalt neuer Vertragspartner werden, der bei Abschluss der Mandatsbestimmungen noch nicht Partneranwalt von 123factory war, hat der Kunde das Recht innerhalb von 2 Wochen nach Anzeige des Wechsels den Vertrag ohne Angabe von Gründen zu kündigen.
-                </p>
-              </div>
-
-              {/* Mandat § 8 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 8 Schlussbestimmungen</h3>
-                <p className="agb-clause-para">
-                  (1) Der Rechtsanwalt ist berechtigt, diese Mandatsbestimmungen jederzeit zu ändern. Im Falle einer Änderung der Mandatsbestimmungen wird der Mandant hierüber schriftlich, per E-Mail oder in ähnlicher Form in Kenntnis gesetzt. Die Zustimmung zu den Änderungen gilt dabei als erteilt, sofern der Mandant der Änderung der Mandatsbestimmungen nicht binnen vier (4) Wochen nach Zugang der Änderungsmitteilung widerspricht. Der Rechtsanwalt wird den Mandanten zusammen mit der Änderungsmitteilung nochmals ausdrücklich auf diese Folge eines unterlassenen Widerspruchs hinweisen. Für den Fall, dass der Mandant seine Zustimmung zu den Änderungen verweigert, wird das Vertragsverhältnis noch bis zur Fertigstellung der aktuellen Anfrage zu den bisherigen Bedingungen fortgeführt. Eine erneute Beauftragung wird dem Mandanten anschließend jedoch nur noch zu den jeweils aktuellen Mandatsbestimmungen angeboten.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss aller internationalen und supranationalen (Vertrags-) Rechtsordnungen. Bei Verbrauchern innerhalb der Europäischen Union kann auch das Recht am Wohnsitz des Verbrauchers anwendbar sein, sofern es sich um zwingend anzuwendende verbraucherrechtliche Bestimmungen handelt. Die Vertragssprache ist Deutsch.
-                </p>
-                <p className="agb-clause-para">
-                  (3) Sämtliche Änderungen oder Ergänzungen der Mandatsbestimmungen bedürfen der Schriftform. Das Schriftformerfordernis gilt auch für die Aufhebung des Schriftformerfordernisses selbst.
-                </p>
-                <p className="agb-clause-para">
-                  (4) Rechte aus dem Vertragsverhältnis mit dem Rechtsanwalt dürfen nur nach vorheriger schriftlicher Zustimmung abgetreten werden.
-                </p>
-                <p className="agb-clause-para">
-                  (5) Sofern es sich bei dem Mandanten um einen Kaufmann, eine juristische Person des öffentlichen Rechts oder um ein öffentlich-rechtliches Sondervermögen handelt, ist Gerichtsstand für alle Streitigkeiten aus dem Vertragsverhältnis der Sitz des Rechtsanwalts. Erfüllungsort ist der Sitz des Rechtsanwalts. Hat der Mandant keinen allgemeinen Gerichtsstand in Deutschland oder in einem anderen EU-Mitgliedstaat oder hat der Mandant seinen Wohnsitz nach Wirksamwerden dieser Mandatsbestimmungen in ein Land außerhalb der EU verlegt oder ist sein Wohnsitz oder gewöhnlicher Aufenthaltsort im Zeitpunkt der Klageerhebung nicht bekannt, ist ausschließlicher Gerichtsstand für sämtliche Streitigkeiten aus diesem Vertrag der Geschäftssitz des Rechtsanwalts.
-                </p>
-                <p className="agb-clause-para">
-                  (6) Sollten einzelne Bestimmungen dieser Mandatsbestimmungen unwirksam sein oder werden, bleibt die Wirksamkeit der restlichen Bestimmungen davon unberührt. Die unwirksame Bestimmung ist sodann durch eine Regelung zu ersetzen, die der wirtschaftlichen Zielsetzung der Parteien am nächsten kommt. Entsprechendes gilt, wenn diese Mandatsbestimmungen Lücken enthalten.
-                </p>
-              </div>
-            </section>
-          </div>
+            <div id="schlussbestimmungen" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 9 Schlussbestimmungen und Streitbeilegung</h2>
+              <p className="agb-clause-para">
+                (1) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts (CISG). Gegenüber Verbrauchern gilt diese Rechtswahl nur insoweit, als dadurch nicht der Schutz entzogen wird, der durch zwingende Bestimmungen des Rechts des Staates gewährt wird, in dem der Verbraucher seinen gewöhnlichen Aufenthalt hat. Maßgebliche Vertragssprache ist Deutsch; englischsprachige Fassungen dienen lediglich der Information.
+              </p>
+              <p className="agb-clause-para">
+                (2) Ist der Auftraggeber Kaufmann, eine juristische Person des öffentlichen Rechts oder ein öffentlich-rechtliches Sondervermögen, oder hat er keinen allgemeinen Gerichtsstand in Deutschland, ist ausschließlicher Gerichtsstand für alle Streitigkeiten aus oder im Zusammenhang mit dem Vertragsverhältnis Berlin (Sitz der 123 Factory GmbH).
+              </p>
+              <p className="agb-clause-para">
+                (3) Hinweis gemäß § 36 Verbraucherstreitbeilegungsgesetz (VSBG): Die 123 Factory GmbH ist weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+              </p>
+              <p className="agb-clause-para">
+                (4) Sollten einzelne Bestimmungen dieser AGB ganz oder teilweise unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt. Anstelle der unwirksamen Bestimmung gelten die einschlägigen gesetzlichen Vorschriften.
+              </p>
+            </div>
+          </section>
         ) : (
-          <div key="en">
-            {/* ================================================================ */}
-            {/* PART 1: GENERAL TERMS AND CONDITIONS (GTC) FOR END CUSTOMERS     */}
-            {/* ================================================================ */}
-            <section id="teil-1" className="agb-part-block">
-              <div className="agb-part-header legal-scroll-block">
-                <span className="agb-part-kicker">Part 1</span>
-                <h2 className="agb-part-title">
-                  General Terms and Conditions (GTC) for End Customers
-                </h2>
-              </div>
+          <section key="en" className="agb-part-block">
+            <div id="geltungsbereich" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 1 Scope of Application and Provider</h2>
+              <p className="agb-clause-para">
+                (1) These General Terms and Conditions (hereinafter “GTC”) govern the use of the online presence of <strong>123 Factory GmbH</strong>, Bismarckstraße 10-12, 10625 Berlin, Germany (hereinafter “123 Factory”) under <a href="https://www.123factory.de" target="_blank" rel="noopener noreferrer">www.123factory.de</a> including associated subdomains and digital platforms (in particular Funding DB and Open Innovation Hub), as well as the provision of venture building, startup acceleration, market entry, and corporate innovation services to startups, enterprises, and institutional partners (hereinafter “Users” or “Clients”).
+              </p>
+              <p className="agb-clause-para">
+                (2) Our programs, platforms, and advisory offerings are directed primarily at entrepreneurs and businesses within the meaning of Section 14 of the German Civil Code (BGB), legal entities under public law, and special funds under public law. Where natural persons access our website as consumers (Section 13 BGB), mandatory statutory consumer protection provisions remain unaffected.
+              </p>
+              <p className="agb-clause-para">
+                (3) Deviating, conflicting, or supplementary terms and conditions of the Client shall apply only if and to the extent 123 Factory has expressly agreed to their validity in text form. Individual project, program, or cooperation agreements always take precedence over these GTC.
+              </p>
+            </div>
 
-              {/* § 1 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 1 Scope of Application, Definitions</h3>
-                <p className="agb-clause-para">
-                  (1) These General Terms and Conditions (“GTC”) form the basis for the provision of technical infrastructure for communication and the handling of the contractual relationship between attorneys and users by 123 Factory GmbH (hereinafter “123factory”) via the web offering at <a href="https://www.123factory.de" target="_blank" rel="noopener noreferrer">www.123factory.de</a> (hereinafter “Website”). These GTC govern solely the relationship between the user and 123factory. With respect to legal advisory services provided by attorneys, the Terms of Mandate apply expressly in addition.
-                </p>
-                <p className="agb-clause-para">
-                  (2) These GTC can be viewed at any time on the Website on the “AGB” / “Terms &amp; Conditions” detail page, where they may also be saved or printed.
-                </p>
-                <p className="agb-clause-para">
-                  (3) 123factory does not accept any deviating terms and conditions. This also applies even if 123factory does not expressly object to their inclusion.
-                </p>
-              </div>
+            <div id="leistungen" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 2 Scope of Services</h2>
+              <p className="agb-clause-para">
+                (1) 123 Factory operates as a cross-border venture studio, startup accelerator, and corporate innovation partner connecting Europe (in particular Germany) and Asia (in particular the Republic of Korea). Its activities comprise in particular:
+              </p>
+              <p className="agb-clause-para">
+                a) providing free corporate, portfolio, and ecosystem information via this website,<br />
+                b) operating digital intelligence platforms covering public R&amp;D funding programs (Funding DB) and corporate innovation challenges (Open Innovation Hub),<br />
+                c) designing and executing market-entry, validation, scouting, matchmaking, PoC, and acceleration programs based on separate individual agreements.
+              </p>
+              <p className="agb-clause-para">
+                (2) 123 Factory does <strong>not provide legal or tax advisory services</strong> within the meaning of the German Legal Services Act (RDG) or the German Tax Consultancy Act (StBerG), nor any regulated financial or investment brokerage services. Any references to legal, regulatory, or tax frameworks within programs serve solely as general business orientation; specific legal or tax advice is rendered exclusively by duly licensed external law or tax firms under separate mandates where required.
+              </p>
+              <p className="agb-clause-para">
+                (3) Where 123 Factory provides digital services or information free of charge, Users have no claim to uninterrupted availability, completeness, or ongoing updates. 123 Factory reserves the right to modify, restrict, or discontinue free offerings at any time.
+              </p>
+            </div>
 
-              {/* § 2 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 2 Conclusion of Contract</h3>
-                <p className="agb-clause-para">
-                  (1) In order to use the offerings of 123factory, it is necessary to complete the registration form providing contact details and to agree to these GTC.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Where the user completes the registration form on the Website, completing checkout constitutes a binding offer to conclude a usage agreement for the offerings of 123factory. Before submitting the registration form, the user may review and modify their entries at any time. The usage agreement is concluded upon 123factory sending a confirmation email. 123factory expressly reserves the right to request further information and documents from the user and to reject inquiries without stating reasons.
-                </p>
-                <p className="agb-clause-para">
-                  (3) In other cases, the contract is generally concluded upon the customer’s written or verbal consent.
-                </p>
-              </div>
+            <div id="vertragsschluss" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 3 Conclusion of Contract for Programs and Advisory Services</h2>
+              <p className="agb-clause-para">
+                (1) The presentation of services, programs, and collaboration formats on this website does not constitute a legally binding offer, but rather a non-binding invitation to get in touch (invitatio ad offerendum).
+              </p>
+              <p className="agb-clause-para">
+                (2) Any fee-based advisory, project, or program relationship is established exclusively through an individual proposal issued by 123 Factory and accepted by the Client in text or written form, or by executing a dedicated project or cooperation agreement.
+              </p>
+              <p className="agb-clause-para">
+                (3) Unless expressly agreed otherwise in writing, advisory and execution support provided by 123 Factory constitutes a contract for services pursuant to Sections 611 et seq. BGB (Dienstvertrag). 123 Factory does not warrant a specific commercial outcome (such as the award of public grants, execution of pilot contracts, or closing of financing rounds).
+              </p>
+            </div>
 
-              {/* § 3 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 3 Services of 123factory</h3>
-                <p className="agb-clause-para">
-                  (1) Upon commencement of membership, 123factory grants the user immediate access to the entire system. The services are comprehensively and conclusively described in 123factory’s product sheets.
-                </p>
-                <p className="agb-clause-para">
-                  (2) 123factory does not provide any legal advisory services whatsoever and merely provides a platform via the Website to broker the conclusion of a legal advisory agreement between the user and an attorney and to facilitate its technical execution.
-                </p>
-                <p className="agb-clause-para">
-                  (3) Insofar as 123factory provides free services to the user, 123factory is entitled, in case of doubt, to discontinue such services at any time. The user has no entitlement to such free services, even after repeated provision by 123factory.
-                </p>
-                <p className="agb-clause-para">
-                  (4) 123factory is entitled to block access to individual content or delete content if there is justified suspicion of misuse or potential infringement of third-party rights. Furthermore, users may be excluded from use with immediate effect if the user breaches material obligations or applicable laws.
-                </p>
-              </div>
+            <div id="nutzungsrechte" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 4 Intellectual Property and Usage Rights</h2>
+              <p className="agb-clause-para">
+                (1) All content, texts, analyses, databases, graphics, logos, and methodologies published on the website and its affiliated platforms are protected by copyright, trademark law, and database rights held by 123 Factory GmbH or the respective rights holders.
+              </p>
+              <p className="agb-clause-para">
+                (2) Automated extraction, web scraping, systematic copying, or commercial redistribution of website content or database entries (in particular from Funding DB or Open Innovation Hub) without prior express consent from 123 Factory in text form is strictly prohibited.
+              </p>
+              <p className="agb-clause-para">
+                (3) Subject to full payment of any agreed remuneration and unless stipulated otherwise in an individual agreement, the Client receives a non-exclusive, non-transferable right to use deliverables created under an individual engagement for its own internal business purposes.
+              </p>
+            </div>
 
-              {/* § 4 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 4 Rights and Obligations of the User</h3>
-                <p className="agb-clause-para">
-                  (1) The user undertakes to always provide all information and documents completely and accurately. Use of the offerings of 123factory is permitted only to natural persons with full legal capacity.
-                </p>
-                <p className="agb-clause-para">
-                  (2) The user indemnifies 123factory upon first demand against all third-party claims arising from any infringement of third-party rights (e.g., violations of data protection or personal rights) asserted against 123factory in connection with the user’s use of 123factory’s offerings. The user must immediately notify 123factory of any third-party claims asserted in connection with the use of 123factory’s offerings upon becoming aware of them. 123factory is entitled to take appropriate measures itself to defend against third-party claims or to pursue legal action. The indemnification also covers reimbursement of reasonable costs incurred by 123factory in pursuing or defending legal claims.
-                </p>
-              </div>
+            <div id="pflichten" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 5 User Obligations and Cooperation</h2>
+              <p className="agb-clause-para">
+                (1) When submitting program applications, project inquiries, or partnership proposals, the User or Client undertakes to provide accurate and complete information and to fulfill required cooperation duties in a timely manner.
+              </p>
+              <p className="agb-clause-para">
+                (2) The User warrants that materials submitted (e.g., pitch decks, corporate data, logos, or technical descriptions) do not infringe third-party rights that would preclude their intended evaluation or agreed matchmaking use. The User indemnifies 123 Factory against substantiated third-party claims resulting from a culpable breach of this obligation.
+              </p>
+            </div>
 
-              {/* § 5 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 5 Payment Terms</h3>
-                <p className="agb-clause-para">
-                  (1) The prices listed on the Website represent final prices. In case of doubt, they include all price components including any applicable taxes.
-                </p>
-                <p className="agb-clause-para">
-                  (2) The agreed fee is a flat fee, becomes due upon transmission of the confirmation email (§ 2 (2)), and is charged in advance via the selected payment method.
-                </p>
-                <p className="agb-clause-para">
-                  (3) If the user pays the total amount to the attorney booked by them, this simultaneously discharges their payment obligation toward 123factory with debt-discharging effect.
-                </p>
-                <p className="agb-clause-para">
-                  (4) Where PayPal or bank transfer is offered as a payment option, the user pays the annual fee for the 123factory Club membership with debt-discharging effect to the booked partner attorney of 123factory.
-                </p>
-              </div>
+            <div id="verguetung" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 6 Remuneration and Payment Terms</h2>
+              <p className="agb-clause-para">
+                (1) Purely informational browsing of this website is free of charge.
+              </p>
+              <p className="agb-clause-para">
+                (2) Fee-based advisory, acceleration, or corporate innovation services are governed by the fees specified in the respective individual proposal or agreement. Toward business clients, all fees are quoted net of applicable statutory VAT unless stated otherwise.
+              </p>
+              <p className="agb-clause-para">
+                (3) Unless agreed otherwise in an individual contract, invoices are payable without deduction within fourteen (14) days of receipt. Offsetting against receivables of 123 Factory is permitted only with undisputed counterclaims or claims established by final court judgment.
+              </p>
+            </div>
 
-              {/* § 6 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 6 Termination</h3>
-                <p className="agb-clause-para">
-                  (1) Both the user and 123factory are entitled to terminate the usage agreement at any time with a notice period of one (1) month.
-                </p>
-                <p className="agb-clause-para">
-                  (2) However, termination of the usage agreement simultaneously constitutes termination of the advisory agreement.
-                </p>
-              </div>
+            <div id="haftung" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 7 Liability</h2>
+              <p className="agb-clause-para">
+                (1) 123 Factory is liable without limitation for damages resulting from injury to life, body, or health caused by intentional or negligent breach of duty, as well as for any other damages caused by intent, gross negligence, or fraudulent intent. Mandatory statutory liability (such as under the German Product Liability Act) and liability under any express guarantee remain unaffected.
+              </p>
+              <p className="agb-clause-para">
+                (2) In the event of a slightly negligent breach of essential contractual obligations whose fulfillment is indispensable for the proper execution of the contract and on whose observance the Client may regularly rely (cardinal obligations), 123 Factory’s liability is limited in amount to the foreseeable, contract-typical damage at the time the contract was concluded.
+              </p>
+              <p className="agb-clause-para">
+                (3) Any further liability for slight negligence — in particular in connection with free informational content on this website or public funding and innovation call overviews — is excluded.
+              </p>
+              <p className="agb-clause-para">
+                (4) The foregoing limitations of liability apply equally in favor of the statutory representatives, employees, and vicarious agents of 123 Factory.
+              </p>
+            </div>
 
-              {/* § 7 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 7 Liability</h3>
-                <p className="agb-clause-para">
-                  (1) 123factory is liable without limitation for damages resulting from injury to life, body, or health based on an intentional or negligent breach of duty, as well as for other damages based on an intentional or grossly negligent breach of duty or fraudulent intent. Furthermore, 123factory is liable without limitation for damages covered by mandatory statutory liability provisions, such as the German Product Liability Act (Produkthaftungsgesetz), as well as in the event guarantees are assumed.
-                </p>
-                <p className="agb-clause-para">
-                  (2) For damages not covered by § 7 (1) that are caused by simple or slight negligence, 123factory is liable only insofar as such negligence relates to the breach of contractual obligations whose fulfillment is essential to the proper execution of the contract and on whose compliance the user may regularly rely (so-called cardinal obligations). In such cases, 123factory’s liability is limited to foreseeable, contract-typical damages.
-                </p>
-                <p className="agb-clause-para">
-                  (3) The foregoing provisions also apply in favor of employees, representatives, and vicarious agents of 123factory.
-                </p>
-                <p className="agb-clause-para">
-                  (4) 123factory is expressly not liable for advisory errors committed by the brokered attorneys. 123factory does not at any time become a contracting party to the legal advisory agreement between the user and the attorney.
-                </p>
-              </div>
+            <div id="vertraulichkeit" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 8 Confidentiality and Data Protection</h2>
+              <p className="agb-clause-para">
+                (1) Both parties shall treat non-public commercial, technical, and strategic information disclosed in the course of pre-contractual discussions or collaboration as confidential. Startup or project materials are shared with prospective corporate or investor partners within scouting or matchmaking mandates only within the agreed scope or with the respective company’s consent.
+              </p>
+              <p className="agb-clause-para">
+                (2) Detailed information regarding the processing of personal data in accordance with the General Data Protection Regulation (GDPR) is available in our <Link to="/datenschutz">Privacy Policy</Link>.
+              </p>
+            </div>
 
-              {/* § 8 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 8 Final Provisions</h3>
-                <p className="agb-clause-para">
-                  (1) 123factory is entitled to amend these GTC at any time. In the event of an amendment to the GTC, the user will be notified in writing, by email, or in a similar manner (e.g., via a notification upon login). Consent to the amendments is deemed granted unless the user objects to the amendment within four (4) weeks of receipt of the amendment notice. Together with the amendment notice, 123factory will again expressly draw the user’s attention to this consequence of failing to object. If the user refuses consent to the amendments, the contractual relationship will continue under the previous terms until completion of the current inquiry. Subsequent renewed use will, however, only be offered to the user under the then-current GTC.
-                </p>
-                <p className="agb-clause-para">
-                  (2) The laws of the Federal Republic of Germany apply. The contract language is German.
-                </p>
-                <p className="agb-clause-para">
-                  (3) 123factory is entitled to transfer all rights and obligations falling within the scope of these GTC, in whole or in part, to a third party with debt-discharging effect. The user hereby consents in advance to such an assumption of contract. Should 123factory make use of this right of transfer, the user is entitled to terminate the contract.
-                </p>
-                <p className="agb-clause-para">
-                  (4) All amendments or supplements to these GTC require text form. This text-form requirement also applies to any waiver of the written/text-form requirement itself.
-                </p>
-                <p className="agb-clause-para">
-                  (5) The user is not entitled to offset claims against receivables of 123factory unless such counterclaims have been legally established by a final court judgment or are undisputed.
-                </p>
-                <p className="agb-clause-para">
-                  (6) If the user is a merchant (Kaufmann), a legal entity under public law, or a special fund under public law, the place of jurisdiction for all disputes arising from the contractual relationship is the registered office of 123factory. The place of performance is the registered office of 123factory. If the user has no general place of jurisdiction in Germany or another EU member state, or has relocated their residence outside the EU after these GTC took effect, or if their residence or habitual abode is unknown at the time the action is filed, the exclusive place of jurisdiction for all disputes arising from this contract is the registered business office of 123factory.
-                </p>
-                <p className="agb-clause-para">
-                  (7) For alternative out-of-court settlement of disputes regarding online purchase and service contracts concluded between consumers and businesses, the European Commission has established a European Online Dispute Resolution (ODR) platform: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr</a>. We do not participate in dispute resolution proceedings before a consumer arbitration board.
-                </p>
-                <p className="agb-clause-para">
-                  (8) Should individual provisions of these GTC be or become invalid, the validity of the remaining provisions remains unaffected. The invalid provision shall be replaced by a provision that comes closest to the economic intent of the parties. The same applies if these GTC contain any gaps.
-                </p>
-              </div>
-            </section>
-
-            {/* ================================================================ */}
-            {/* PART 2: TERMS OF MANDATE FOR CLIENTS                             */}
-            {/* ================================================================ */}
-            <section id="teil-2" className="agb-part-block">
-              <div className="agb-part-header legal-scroll-block">
-                <span className="agb-part-kicker">Part 2</span>
-                <h2 className="agb-part-title">
-                  Terms of Mandate for Clients
-                </h2>
-              </div>
-
-              {/* Mandate § 1 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 1 Scope of Application</h3>
-                <p className="agb-clause-para">
-                  (1) These Terms of Mandate apply to all legally binding declarations and contracts whose subject matter is the provision of legal advice and information by the attorney to the client, including any agency services and litigation.
-                </p>
-                <p className="agb-clause-para">
-                  (2) General terms and conditions of the client apply only if expressly agreed in writing.
-                </p>
-              </div>
-
-              {/* Mandate § 2 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 2 Subject Matter of Contract / Scope of Services</h3>
-                <p className="agb-clause-para">
-                  (1) The subject matter of the engagement is the activity agreed upon within the scope of the mandate, not the achievement of a specific legal or economic outcome.
-                </p>
-                <p className="agb-clause-para">
-                  (2) The attorney performs all engagements diligently, observing applicable professional codes and ethical guidelines, and always tailored to the individual situation and needs of the client.
-                </p>
-                <p className="agb-clause-para">
-                  (3) Within the scope of performing the engagement, the attorney is obligated to accurately represent the client’s factual, economic, and legal situation to the extent necessary. In doing so, the attorney is entitled to assume that the facts stated by the client—in particular numerical figures—are accurate. Data provided by third parties or by the client is checked for plausibility only.
-                </p>
-              </div>
-
-              {/* Mandate § 3 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 3 Duty of Confidentiality / Data Protection</h3>
-                <p className="agb-clause-para">
-                  (1) The attorney is obligated without limitation in time to maintain confidentiality regarding all information or trade and business secrets of the client that become known in connection with the mandate. Disclosure to third parties not involved in performing the engagement is permitted only with the client’s consent. <strong>123 Factory GmbH, Bismarckstraße 10-12, 10625 Berlin</strong> (formerly 123 Factory UG) is entrusted with the execution of the engagement, in particular as a technical service provider, and is therefore not a third party within the meaning of this provision. Nevertheless, the client expressly releases the attorney from their duty of confidentiality vis-à-vis 123factory for the purpose of technical execution.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Other partner attorneys of 123factory who provide stand-in representation during illness or vacation of the attorney are likewise not deemed third parties within the meaning of this provision. The client expressly releases the attorney from their duty of confidentiality vis-à-vis other partner attorneys of 123factory for the purpose of standing in for the attorney.
-                </p>
-                <p className="agb-clause-para">
-                  (3) Within the intended purpose of the engagement, the attorney is authorized to process the client’s personal data entrusted to them—or have such data processed by third parties—in compliance with applicable data protection regulations.
-                </p>
-              </div>
-
-              {/* Mandate § 4 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 4 Client’s Duty to Cooperate</h3>
-                <p className="agb-clause-para">
-                  The client is obligated to support the attorney to the best of their ability and to create within their sphere all prerequisites necessary for proper execution of the engagement; in particular, the client must provide all information necessary or material for executing the engagement in a timely manner and, upon request, in writing.
-                </p>
-              </div>
-
-              {/* Mandate § 5 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 5 Remuneration / Liability</h3>
-                <p className="agb-clause-para">
-                  (1) The attorney’s remuneration is determined by the fee stated at the time the contract is concluded, unless a different agreement is made in an individual case.
-                </p>
-                <p className="agb-clause-para">
-                  (2) All fee claims are due for payment in advance. Performance in lieu of fulfillment and performance on account of fulfillment are excluded for fee claims. Offsetting against claims of the attorney is permissible only with undisputed claims or claims established by a final court judgment.
-                </p>
-                <p className="agb-clause-para">
-                  (3) The attorney’s liability for damages based on simple negligence is limited to EUR 250,000.00.
-                </p>
-                <p className="agb-clause-para">
-                  (4) The parties undertake to observe mutual loyalty. They shall inform each other without delay of all circumstances arising during the course of the engagement that may affect its handling.
-                </p>
-              </div>
-
-              {/* Mandate § 6 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 6 Termination</h3>
-                <p className="agb-clause-para">
-                  (1) Unless otherwise agreed, the contractual relationship may be terminated by the client at any time.
-                </p>
-                <p className="agb-clause-para">
-                  (2) The attorney likewise has the right to terminate, provided that termination of the mandate does not occur at an inopportune time, unless the relationship of trust necessary for handling the entrusted mandate has been permanently disrupted.
-                </p>
-                <p className="agb-clause-para">
-                  (3) The right to extraordinary termination for good cause remains unaffected.
-                </p>
-              </div>
-
-              {/* Mandate § 7 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 7 Departure as Partner Attorney</h3>
-                <p className="agb-clause-para">
-                  (1) The client consents to the transfer of the mandate and the associated disclosure of their data to another partner attorney of 123factory. The client expressly releases the attorney from their duty of confidentiality for the purpose of transferring the mandate.
-                </p>
-                <p className="agb-clause-para">
-                  (2) Should an attorney become the new contracting party who was not yet a partner attorney of 123factory at the time these Terms of Mandate were concluded, the client has the right to terminate the contract without stating reasons within two (2) weeks of notification of the change.
-                </p>
-              </div>
-
-              {/* Mandate § 8 */}
-              <div className="agb-clause legal-scroll-block">
-                <h3 className="agb-clause-title">§ 8 Final Provisions</h3>
-                <p className="agb-clause-para">
-                  (1) The attorney is entitled to amend these Terms of Mandate at any time. In the event of an amendment to the Terms of Mandate, the client will be notified in writing, by email, or in a similar manner. Consent to the amendments is deemed granted unless the client objects to the amendment within four (4) weeks of receipt of the amendment notice. Together with the amendment notice, the attorney will again expressly draw the client’s attention to this consequence of failing to object. If the client refuses consent to the amendments, the contractual relationship will continue under the previous terms until completion of the current inquiry. Any subsequent new engagement will, however, only be offered to the client under the then-current Terms of Mandate.
-                </p>
-                <p className="agb-clause-para">
-                  (2) The laws of the Federal Republic of Germany apply, excluding all international and supranational (contract) legal systems. For consumers within the European Union, the law of the consumer’s place of residence may also apply insofar as mandatory consumer protection provisions are concerned. The contract language is German.
-                </p>
-                <p className="agb-clause-para">
-                  (3) All amendments or supplements to these Terms of Mandate require written form. This written-form requirement also applies to any waiver of the written-form requirement itself.
-                </p>
-                <p className="agb-clause-para">
-                  (4) Rights arising from the contractual relationship with the attorney may be assigned only with prior written consent.
-                </p>
-                <p className="agb-clause-para">
-                  (5) If the client is a merchant (Kaufmann), a legal entity under public law, or a special fund under public law, the place of jurisdiction for all disputes arising from the contractual relationship is the registered office of the attorney. The place of performance is the registered office of the attorney. If the client has no general place of jurisdiction in Germany or another EU member state, or has relocated their residence outside the EU after these Terms of Mandate took effect, or if their residence or habitual abode is unknown at the time the action is filed, the exclusive place of jurisdiction for all disputes arising from this contract is the registered business office of the attorney.
-                </p>
-                <p className="agb-clause-para">
-                  (6) Should individual provisions of these Terms of Mandate be or become invalid, the validity of the remaining provisions remains unaffected. The invalid provision shall be replaced by a provision that comes closest to the economic intent of the parties. The same applies if these Terms of Mandate contain any gaps.
-                </p>
-              </div>
-            </section>
-          </div>
+            <div id="schlussbestimmungen" className="agb-clause legal-scroll-block">
+              <h2 className="agb-clause-title">§ 9 Final Provisions and Dispute Resolution</h2>
+              <p className="agb-clause-para">
+                (1) These GTC and any contractual relationships governed by them are subject to the laws of the Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods (CISG). Toward consumers, this choice of law applies only insofar as it does not deprive the consumer of protection afforded by mandatory provisions of the law of their country of habitual residence. The authoritative contract language is German; this English version is provided for convenience only.
+              </p>
+              <p className="agb-clause-para">
+                (2) If the Client is a merchant (Kaufmann), a legal entity under public law, or a special fund under public law, or has no general place of jurisdiction in Germany, the exclusive place of jurisdiction for all disputes arising out of or in connection with the contractual relationship shall be Berlin, Germany (registered office of 123 Factory GmbH).
+              </p>
+              <p className="agb-clause-para">
+                (3) Notice pursuant to Section 36 of the German Consumer Dispute Resolution Act (VSBG): 123 Factory GmbH is neither willing nor obligated to participate in dispute resolution proceedings before a consumer arbitration board.
+              </p>
+              <p className="agb-clause-para">
+                (4) Should individual provisions of these GTC be or become invalid in whole or in part, the validity of the remaining provisions shall remain unaffected. Statutory provisions shall apply in place of any invalid clause.
+              </p>
+            </div>
+          </section>
         )}
 
         {/* Footer Note */}
         <div className="agb-footer-note legal-scroll-block">
-          <span>{lang === 'de' ? 'Stand: 2026 · 123 Factory GmbH' : 'Last updated: 2026 · 123 Factory GmbH'}</span>
+          <span>{lang === 'de' ? 'Stand: Dezember 2026 · 123 Factory GmbH' : 'Last updated: December 2026 · 123 Factory GmbH'}</span>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
