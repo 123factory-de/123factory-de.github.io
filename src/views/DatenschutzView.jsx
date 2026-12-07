@@ -305,7 +305,11 @@ export default function DatenschutzView() {
           border-top: 1px solid rgba(255, 255, 255, 0.08);
           font-size: 13.5px;
           color: rgba(255, 255, 255, 0.5);
-          text-align: center;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 16px;
         }
         .datenschutz-scroll-top-btn {
           background: none;
@@ -379,7 +383,7 @@ export default function DatenschutzView() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M12 19l-7-7 7-7"/>
             </svg>
-            Back to 123 Factory
+            {lang === 'de' ? 'Zurück zur Startseite' : 'Back to Home'}
           </Link>
           <div className="datenschutz-nav-right">
             <div className="datenschutz-lang-toggle" role="group" aria-label="Language selection">
@@ -408,8 +412,8 @@ export default function DatenschutzView() {
         </h1>
         <p className={`datenschutz-sub-synopsis legal-hero-fade ${entered ? 'is-entered' : ''} delay-3`}>
           {lang === 'de'
-            ? 'Informationen über Art, Umfang und Zweck der Verarbeitung personenbezogener Daten gemäß der EU-Datenschutz-Grundverordnung (DSGVO) für das Online-Angebot von 123factory.de.'
-            : 'Information on the nature, scope, and purpose of processing personal data in accordance with the EU General Data Protection Regulation (GDPR) for 123factory.de.'}
+            ? 'Informationen über Art, Umfang und Zweck der Verarbeitung personenbezogener Daten gemäß der EU-Datenschutz-Grundverordnung (DSGVO) für das Online-Angebot der 123 Factory GmbH.'
+            : 'Information on the nature, scope, and purpose of processing personal data in accordance with the EU General Data Protection Regulation (GDPR) for the online presence of 123 Factory GmbH.'}
         </p>
 
         {/* Company Identification Card */}
@@ -420,12 +424,12 @@ export default function DatenschutzView() {
           </div>
           <div className="datenschutz-company-field">
             <strong>{lang === 'de' ? 'Vertretungsberechtigt' : 'Represented By'}</strong>
-            Eunseo Yi (Geschäftsführer)
+            {lang === 'de' ? 'Eunseo Yi (Geschäftsführung)' : 'Eunseo Yi (Managing Director)'}
           </div>
           <div className="datenschutz-company-field">
             <strong>{lang === 'de' ? 'Anschrift' : 'Address'}</strong>
             Bismarckstraße 10-12<br />
-            10625 Berlin, Deutschland
+            10625 Berlin, {lang === 'de' ? 'Deutschland' : 'Germany'}
           </div>
           <div className="datenschutz-company-field">
             <strong>{lang === 'de' ? 'Kontakt' : 'Contact'}</strong>
@@ -438,9 +442,18 @@ export default function DatenschutzView() {
             San Francisco, CA, USA
           </div>
           <div className="datenschutz-company-field">
-            <strong>{lang === 'de' ? 'Tracking & Cookies' : 'Tracking & Cookies'}</strong>
-            Keine Tracking-Cookies<br />
-            100% datenschutzfreundlich
+            <strong>{lang === 'de' ? 'Tracking & Webfonts' : 'Tracking & Web Fonts'}</strong>
+            {lang === 'de' ? (
+              <>
+                Keine Tracking-Cookies<br />
+                Lokal gehostete Webfonts
+              </>
+            ) : (
+              <>
+                No Tracking Cookies<br />
+                Locally Self-Hosted Fonts
+              </>
+            )}
           </div>
         </div>
 
@@ -450,22 +463,23 @@ export default function DatenschutzView() {
           <a href="#verantwortlicher" className="datenschutz-nav-chip">{lang === 'de' ? '2. Verantwortlicher' : '2. Controller'}</a>
           <a href="#hosting" className="datenschutz-nav-chip">{lang === 'de' ? '3. Hosting (GitHub Pages)' : '3. Hosting (GitHub Pages)'}</a>
           <a href="#serverlog" className="datenschutz-nav-chip">{lang === 'de' ? '4. Server-Log-Dateien' : '4. Server Log Files'}</a>
-          <a href="#cookies" className="datenschutz-nav-chip">{lang === 'de' ? '5. Cookies & Tracking' : '5. Cookies & Tracking'}</a>
+          <a href="#cookies" className="datenschutz-nav-chip">{lang === 'de' ? '5. Cookies & Webfonts' : '5. Cookies & Web Fonts'}</a>
           <a href="#kontakt" className="datenschutz-nav-chip">{lang === 'de' ? '6. Kontaktaufnahme' : '6. Contact'}</a>
-          <a href="#rechte" className="datenschutz-nav-chip">{lang === 'de' ? '7. Ihre Rechte' : '7. Your Rights'}</a>
-          <a href="#sicherheit" className="datenschutz-nav-chip">{lang === 'de' ? '8. Datensicherheit (SSL)' : '8. Security & SSL'}</a>
+          <a href="#newsletter" className="datenschutz-nav-chip">{lang === 'de' ? '7. Newsletter' : '7. Newsletter'}</a>
+          <a href="#rechte" className="datenschutz-nav-chip">{lang === 'de' ? '8. Ihre Rechte' : '8. Your Rights'}</a>
+          <a href="#sicherheit" className="datenschutz-nav-chip">{lang === 'de' ? '9. Datensicherheit (SSL)' : '9. Security & SSL'}</a>
         </div>
 
         {/* Content Body */}
         {lang === 'de' ? (
-          <div className="datenschutz-content">
+          <div key="de" className="datenschutz-content">
             <section id="ueberblick" className="datenschutz-section legal-scroll-block">
               <h2 className="datenschutz-sec-title">1. Datenschutz auf einen Blick</h2>
               <p className="datenschutz-text">
-                Der Schutz Ihrer persönlichen Daten ist uns ein vorrangiges Anliegen. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften der Europäischen Union (DSGVO) sowie dieser Datenschutzerklärung.
+                Der Schutz Ihrer persönlichen Daten ist uns ein vorrangiges Anliegen. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften der Europäischen Union (DSGVO), des Telekommunikation-Digitale-Dienste-Datenschutz-Gesetzes (TDDDG) sowie dieser Datenschutzerklärung.
               </p>
               <div className="datenschutz-highlight-box">
-                <strong>Wichtiger Hinweis:</strong> Unsere Website dient als Unternehmenspräsentation und Studio-Portfolio. Beim reinen Aufrufen der Website werden grundsätzlich keine personenbezogenen Daten erhoben, abgesehen von den technisch unvermeidlichen Server-Log-Daten, die Ihr Browser automatisch an unseren Hosting-Dienstleister übermittelt. Wir setzen keine invasiven Tracking-Tools oder Werbe-Cookies ein.
+                <strong>Wichtiger Hinweis:</strong> Unsere Website dient als Unternehmenspräsentation und Venture-Studio-Portfolio. Beim reinen Aufrufen der Website werden keine Tracking-Cookies gesetzt und keine externen Schriftarten- oder Kartendienste im Hintergrund nachgeladen; lediglich die technisch unvermeidlichen Server-Log-Daten werden durch Ihren Browser an unseren Hosting-Dienstleister übermittelt.
               </div>
             </section>
 
@@ -481,7 +495,7 @@ export default function DatenschutzView() {
                 Deutschland
               </p>
               <p className="datenschutz-text">
-                <strong>Geschäftsführer:</strong> Eunseo Yi<br />
+                <strong>Geschäftsführung:</strong> Eunseo Yi<br />
                 <strong>E-Mail:</strong> <a href="mailto:hello@123factory.de">hello@123factory.de</a><br />
                 <strong>Website:</strong> <a href="https://www.123factory.de">https://www.123factory.de</a>
               </p>
@@ -527,19 +541,22 @@ export default function DatenschutzView() {
             </section>
 
             <section id="cookies" className="datenschutz-section legal-scroll-block">
-              <h2 className="datenschutz-sec-title">5. Cookies und Tracking</h2>
+              <h2 className="datenschutz-sec-title">5. Cookies, Tracking, Lokale Webfonts &amp; Externe Links</h2>
               <p className="datenschutz-text">
-                Unsere Internetseiten verzichten vollständig auf den Einsatz von Werbe-, Remarketing- oder Analyse-Cookies (wie z. B. persistente Marketing-Tracker von Drittanbietern). 
+                <strong>Keine Werbe- oder Analyse-Cookies:</strong> Unsere Internetseiten verzichten vollständig auf den Einsatz von Werbe-, Remarketing- oder Analyse-Cookies. Es werden beim Besuch der Seiten keinerlei Tracking-Cookies auf Ihrem Endgerät gespeichert (§ 25 TDDDG).
               </p>
               <p className="datenschutz-text">
-                Die Website wird als moderne, statische Webpräsenz (Single Page Application) ausgeliefert. Es werden von uns beim einfachen Besuch der Seiten keinerlei Tracking-Cookies auf Ihrem Endgerät gespeichert. Sollten technisch notwendige Session-Speicherungen im lokalen Browserspeicher (Local Storage / Session Storage) für Anzeigeeinstellungen (z. B. Sprachwahl) verwendet werden, dienen diese ausschließlich dem reibungslosen Ablauf und enthalten keine personenbezogenen Identifikatoren.
+                <strong>Lokales Hosting von Webfonts:</strong> Zur einheitlichen und ansprechenden Darstellung von Schriftarten nutzt diese Seite sogenannte Webfonts, die ausschließlich lokal auf unserem eigenen Webserver installiert sind. Eine Verbindung zu externen Servern von Drittanbietern (insbesondere zu Servern von Google Fonts in den USA) findet dabei <strong>nicht</strong> statt.
+              </p>
+              <p className="datenschutz-text">
+                <strong>Externe Karten- und Social-Media-Links:</strong> Verweise auf Kartenansichten unserer Standorte (Google Maps) sowie auf unsere Social-Media-Profile (z. B. LinkedIn, Instagram, YouTube) sind ausschließlich als einfache externe Hyperlinks eingebunden. Erst wenn Sie aktiv auf einen solchen Link klicken, öffnet sich ein neuer Browser-Tab und es werden Daten an den jeweiligen Drittanbieter übertragen.
               </p>
             </section>
 
             <section id="kontakt" className="datenschutz-section legal-scroll-block">
               <h2 className="datenschutz-sec-title">6. Kontaktaufnahme per E-Mail</h2>
               <p className="datenschutz-text">
-                Wenn Sie uns per E-Mail (beispielsweise an <a href="mailto:hello@123factory.de">hello@123factory.de</a>) oder über Kontaktmöglichkeiten ansprechen, werden Ihre Angaben inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.
+                Wenn Sie uns per E-Mail (beispielsweise an <a href="mailto:hello@123factory.de">hello@123factory.de</a>) kontaktieren, werden Ihre Angaben inklusive der von Ihnen angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.
               </p>
               <p className="datenschutz-text">
                 Die Verarbeitung dieser Daten erfolgt auf Grundlage von <strong>Art. 6 Abs. 1 lit. b DSGVO</strong>, sofern Ihre Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (<strong>Art. 6 Abs. 1 lit. f DSGVO</strong>).
@@ -549,8 +566,21 @@ export default function DatenschutzView() {
               </p>
             </section>
 
+            <section id="newsletter" className="datenschutz-section legal-scroll-block">
+              <h2 className="datenschutz-sec-title">7. Newsletter</h2>
+              <p className="datenschutz-text">
+                Wenn Sie den auf der Website angebotenen Newsletter beziehen möchten, benötigen wir von Ihnen eine E-Mail-Adresse sowie Informationen, welche uns die Überprüfung gestatten, dass Sie der Inhaber der angegebenen E-Mail-Adresse sind und mit dem Empfang des Newsletters einverstanden sind. Weitere Daten werden nicht bzw. nur auf freiwilliger Basis erhoben.
+              </p>
+              <p className="datenschutz-text">
+                <strong>Double-Opt-In und Protokollierung:</strong> Die Anmeldung zu unserem Newsletter erfolgt im sogenannten Double-Opt-In-Verfahren. Das heißt, Sie erhalten nach der Eintragung eine E-Mail, in der Sie um die Bestätigung Ihrer Anmeldung gebeten werden. Die Anmeldungen zum Newsletter werden protokolliert (Anmelde- und Bestätigungszeitpunkt sowie IP-Adresse), um den Anmeldeprozess entsprechend den rechtlichen Anforderungen nachweisen zu können (Art. 6 Abs. 1 lit. c und lit. f DSGVO).
+              </p>
+              <p className="datenschutz-text">
+                <strong>Rechtsgrundlage und Widerruf:</strong> Die Verarbeitung der in das Newsletter-Anmeldeformular eingegebenen Daten erfolgt ausschließlich auf Grundlage Ihrer Einwilligung (<strong>Art. 6 Abs. 1 lit. a DSGVO</strong>). Die erteilte Einwilligung zur Speicherung der E-Mail-Adresse sowie deren Nutzung zum Versand des Newsletters können Sie jederzeit mit Wirkung für die Zukunft widerrufen (<strong>Art. 7 Abs. 3 DSGVO</strong>), etwa über den „Abmelden“-Link in jeder Newsletter-E-Mail oder durch eine formlose Nachricht an <a href="mailto:hello@123factory.de">hello@123factory.de</a>. Die Rechtmäßigkeit der bereits erfolgten Datenverarbeitungsvorgänge bleibt vom Widerruf unberührt. Nach Austragung aus dem Verteiler wird Ihre E-Mail-Adresse gelöscht, sofern Sie nicht ausdrücklich in eine weitere Nutzung eingewilligt haben.
+              </p>
+            </section>
+
             <section id="rechte" className="datenschutz-section legal-scroll-block">
-              <h2 className="datenschutz-sec-title">7. Ihre Rechte als betroffene Person</h2>
+              <h2 className="datenschutz-sec-title">8. Ihre Rechte als betroffene Person</h2>
               <p className="datenschutz-text">
                 Nach den Bestimmungen der DSGVO stehen Ihnen umfassende Betroffenenrechte zu:
               </p>
@@ -588,7 +618,7 @@ export default function DatenschutzView() {
             </section>
 
             <section id="sicherheit" className="datenschutz-section legal-scroll-block">
-              <h2 className="datenschutz-sec-title">8. SSL- bzw. TLS-Verschlüsselung</h2>
+              <h2 className="datenschutz-sec-title">9. SSL- bzw. TLS-Verschlüsselung</h2>
               <p className="datenschutz-text">
                 Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte eine moderne SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers von „http://“ auf „https://“ wechselt und an dem Schloss-Symbol in Ihrer Browserzeile. 
               </p>
@@ -598,22 +628,22 @@ export default function DatenschutzView() {
             </section>
 
             <section id="aktualitaet" className="datenschutz-section legal-scroll-block">
-              <h2 className="datenschutz-sec-title">9. Aktualität und Änderung dieser Datenschutzerklärung</h2>
+              <h2 className="datenschutz-sec-title">10. Aktualität und Änderung dieser Datenschutzerklärung</h2>
               <p className="datenschutz-text">
-                Diese Datenschutzerklärung ist aktuell gültig und hat den Stand <strong>Oktober 2026</strong>. 
+                Diese Datenschutzerklärung ist aktuell gültig und hat den Stand <strong>Dezember 2026</strong>. 
                 Durch die Weiterentwicklung unserer Website oder aufgrund geänderter gesetzlicher beziehungsweise behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung anzupassen. Die jeweils aktuelle Fassung kann jederzeit auf dieser Seite abgerufen werden.
               </p>
             </section>
           </div>
         ) : (
-          <div className="datenschutz-content">
+          <div key="en" className="datenschutz-content">
             <section id="ueberblick" className="datenschutz-section legal-scroll-block">
               <h2 className="datenschutz-sec-title">1. Privacy at a Glance</h2>
               <p className="datenschutz-text">
-                The protection of your personal data is a top priority for us. We treat your personal data confidentially and in compliance with the statutory data protection provisions of the European Union (GDPR) and this Privacy Policy.
+                The protection of your personal data is a top priority for us. We treat your personal data confidentially and in compliance with the statutory data protection provisions of the European Union (GDPR), the German Telecommunications Digital Services Data Protection Act (TDDDG), and this Privacy Policy.
               </p>
               <div className="datenschutz-highlight-box">
-                <strong>Important Notice:</strong> Our website serves as an informational venture studio presentation. Merely browsing the website does not collect personal data, other than technically indispensable server log files automatically transmitted by your browser. We do not employ third-party tracking or commercial advertising cookies.
+                <strong>Important Notice:</strong> Our website serves as an informational venture studio presentation. Merely browsing the website sets no tracking cookies and triggers no background connections to external font or map servers; only technically indispensable server log files are automatically transmitted by your browser to our hosting provider.
               </div>
             </section>
 
@@ -674,12 +704,15 @@ export default function DatenschutzView() {
             </section>
 
             <section id="cookies" className="datenschutz-section legal-scroll-block">
-              <h2 className="datenschutz-sec-title">5. Cookies and Tracking</h2>
+              <h2 className="datenschutz-sec-title">5. Cookies, Tracking, Local Web Fonts &amp; External Links</h2>
               <p className="datenschutz-text">
-                Our website operates entirely without commercial marketing, advertising, or profiling cookies.
+                <strong>No Advertising or Analytics Cookies:</strong> Our website operates entirely without commercial marketing, advertising, or profiling cookies. No tracking cookies are stored on your device during browsing (Section 25 TDDDG).
               </p>
               <p className="datenschutz-text">
-                As a modern static single-page application, no third-party tracking cookies are placed on your terminal device during standard browsing. If technical session storage is used to store UI preferences (such as selected language), it contains no personally identifiable information.
+                <strong>Local Hosting of Web Fonts:</strong> For consistent typography, this website uses web fonts hosted exclusively locally on our own web server. <strong>No connection to external third-party font servers</strong> (in particular Google Fonts servers in the United States) takes place when loading our pages.
+              </p>
+              <p className="datenschutz-text">
+                <strong>External Map and Social Media Links:</strong> References to office locations on Google Maps as well as to our social media profiles (e.g., LinkedIn, Instagram, YouTube) are implemented strictly as standard external hyperlinks. Data is transmitted to the respective provider only if and when you actively click on such an external link to open it in a new browser tab.
               </p>
             </section>
 
@@ -689,12 +722,25 @@ export default function DatenschutzView() {
                 If you contact us via email (e.g., at <a href="mailto:hello@123factory.de">hello@123factory.de</a>), your message and contact details are stored for processing your inquiry and in case of follow-up questions.
               </p>
               <p className="datenschutz-text">
-                Processing occurs pursuant to <strong>Art. 6 (1) (b) GDPR</strong> if your inquiry is related to contractual performance or pre-contractual steps, or pursuant to <strong>Art. 6 (1) (f) GDPR</strong> based on our legitimate interest in efficiently managing communications.
+                Processing occurs pursuant to <strong>Art. 6 (1) (b) GDPR</strong> if your inquiry is related to contractual performance or pre-contractual steps, or pursuant to <strong>Art. 6 (1) (f) GDPR</strong> based on our legitimate interest in efficiently managing communications. We do not share this data without your consent, and we retain it only as long as necessary to process your inquiry, subject to mandatory statutory retention periods.
+              </p>
+            </section>
+
+            <section id="newsletter" className="datenschutz-section legal-scroll-block">
+              <h2 className="datenschutz-sec-title">7. Newsletter</h2>
+              <p className="datenschutz-text">
+                If you wish to subscribe to the newsletter offered on our website, we require an email address from you as well as information allowing us to verify that you are the owner of the specified email address and consent to receiving the newsletter. No further personal data is collected, or only on a voluntary basis.
+              </p>
+              <p className="datenschutz-text">
+                <strong>Double Opt-In and Logging:</strong> Subscription to our newsletter uses a Double Opt-In procedure: after submitting your email address, you will receive a confirmation email asking you to verify your subscription. Subscriptions are logged (time of registration and confirmation, as well as IP address) to document consent in accordance with statutory requirements (Art. 6 (1) (c) and (f) GDPR).
+              </p>
+              <p className="datenschutz-text">
+                <strong>Legal Basis and Withdrawal of Consent:</strong> Data entered into the newsletter subscription form is processed exclusively on the basis of your consent (<strong>Art. 6 (1) (a) GDPR</strong>). You may revoke your consent to the storage of your email address and its use for sending the newsletter at any time with effect for the future (<strong>Art. 7 (3) GDPR</strong>), for example via the “Unsubscribe” link included in every newsletter email or by sending an informal email to <a href="mailto:hello@123factory.de">hello@123factory.de</a>. The lawfulness of data processing operations carried out prior to revocation remains unaffected. Upon unsubscribing, your email address will be deleted from the mailing list unless you have expressly consented to further use.
               </p>
             </section>
 
             <section id="rechte" className="datenschutz-section legal-scroll-block">
-              <h2 className="datenschutz-sec-title">7. Your Rights as a Data Subject</h2>
+              <h2 className="datenschutz-sec-title">8. Your Rights as a Data Subject</h2>
               <p className="datenschutz-text">
                 Under the GDPR, you hold comprehensive rights regarding your personal data:
               </p>
@@ -706,7 +752,10 @@ export default function DatenschutzView() {
                 <li><strong>Right to Data Portability (Art. 20 GDPR):</strong> Receive data provided to us in a structured, machine-readable format.</li>
                 <li><strong>Right to Object (Art. 21 GDPR):</strong> Object to processing based on legitimate interests (Art. 6 (1) (f) GDPR) at any time.</li>
                 <li><strong>Right to Withdraw Consent (Art. 7 (3) GDPR):</strong> Revoke previously granted consent with effect for the future.</li>
-                <li><strong>Right to Lodge a Complaint (Art. 77 GDPR):</strong> Lodge a complaint with a supervisory authority (e.g., Berliner Beauftragte für Datenschutz und Informationsfreiheit).</li>
+                <li>
+                  <strong>Right to Lodge a Complaint (Art. 77 GDPR):</strong> Lodge a complaint with a supervisory authority. The competent supervisory authority for our registered office in Berlin is:<br />
+                  <em>Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, Germany.</em>
+                </li>
               </ul>
               <p className="datenschutz-text">
                 To exercise any of these rights, simply email us at: <a href="mailto:hello@123factory.de">hello@123factory.de</a>.
@@ -714,16 +763,16 @@ export default function DatenschutzView() {
             </section>
 
             <section id="sicherheit" className="datenschutz-section legal-scroll-block">
-              <h2 className="datenschutz-sec-title">8. SSL / TLS Encryption</h2>
+              <h2 className="datenschutz-sec-title">9. SSL / TLS Encryption</h2>
               <p className="datenschutz-text">
-                For security reasons and to protect the transmission of confidential content, this site employs SSL/TLS encryption. You can identify an encrypted connection by the "https://" prefix in the address bar and the lock icon in your browser.
+                For security reasons and to protect the transmission of confidential content, this site employs SSL/TLS encryption. You can identify an encrypted connection by the “https://” prefix in the address bar and the lock icon in your browser.
               </p>
             </section>
 
             <section id="aktualitaet" className="datenschutz-section legal-scroll-block">
-              <h2 className="datenschutz-sec-title">9. Validity and Updates to this Privacy Policy</h2>
+              <h2 className="datenschutz-sec-title">10. Validity and Updates to this Privacy Policy</h2>
               <p className="datenschutz-text">
-                This Privacy Policy is current as of <strong>October 2026</strong>. As our website evolves or statutory regulations change, updates to this policy may become necessary. The latest version is always accessible on this page.
+                This Privacy Policy is current as of <strong>December 2026</strong>. As our website evolves or statutory regulations change, updates to this policy may become necessary. The latest version is always accessible on this page.
               </p>
             </section>
           </div>
@@ -731,12 +780,13 @@ export default function DatenschutzView() {
 
         {/* Footer Note */}
         <div className="datenschutz-footer-note legal-scroll-block">
+          <span>{lang === 'de' ? 'Stand: Dezember 2026 · 123 Factory GmbH' : 'Last updated: December 2026 · 123 Factory GmbH'}</span>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="datenschutz-scroll-top-btn"
           >
-            ↑ Zurück nach oben
+            &uarr; {lang === 'de' ? 'Zurück nach oben' : 'Back to top'}
           </button>
         </div>
       </div>

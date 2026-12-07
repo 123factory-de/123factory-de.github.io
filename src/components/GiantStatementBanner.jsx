@@ -119,7 +119,6 @@ export default function GiantStatementBanner() {
   return (
     <div style={{ background: 'radial-gradient(ellipse at 30% 30%, rgba(255,171,0,0.06) 0%, transparent 70%)' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500&family=Manrope:wght@300;500&family=Inter+Tight:wght@500&display=swap');
         .gsb-row { transition: color .4s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
         .gsb-d .gsb-row:hover { color: #FFAB00; transform: translateX(14px); }
       `}</style>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const OFFICE_DATA = {
@@ -7,7 +7,6 @@ const OFFICE_DATA = {
     name: 'Berlin (HQ)',
     city: 'Berlin, Germany',
     address: 'Bismarckstraße 10-12, 10625 Berlin, Germany',
-    embedUrl: 'https://maps.google.com/maps?q=Bismarckstra%C3%9Fe%2010-12,%2010625%20Berlin,%20Germany&t=&z=16&ie=UTF8&iwloc=&output=embed',
     externalMapUrl: 'https://www.google.com/maps/search/?api=1&query=Bismarckstra%C3%9Fe+10-12,+10625+Berlin,+Germany',
   },
   seoul: {
@@ -15,7 +14,6 @@ const OFFICE_DATA = {
     name: 'Seoul Office',
     city: 'Seoul, Korea',
     address: 'Saimdang-ro 8-gil 13, Seocho-gu, Seoul, Korea',
-    embedUrl: 'https://maps.google.com/maps?q=Saimdang-ro%208-gil%2013,%20Seocho-gu,%20Seoul,%20Korea&t=&z=16&ie=UTF8&iwloc=&output=embed',
     externalMapUrl: 'https://www.google.com/maps/search/?api=1&query=Saimdang-ro+8-gil+13,+Seocho-gu,+Seoul,+Korea',
   },
 };
@@ -23,7 +21,6 @@ const OFFICE_DATA = {
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [activeOffice, setActiveOffice] = useState(null); // 'berlin' | 'seoul' | null
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -32,22 +29,6 @@ export default function Footer() {
       setEmail('');
     }
   };
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setActiveOffice(null);
-    };
-    if (activeOffice) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [activeOffice]);
 
   return (
     <footer className="footer">
@@ -129,62 +110,65 @@ export default function Footer() {
                 Thank you! You have been subscribed.
               </p>
             ) : (
-              <form onSubmit={handleSubmit} className="footer-form">
-                <input
-                  type="email"
-                  required
-                  placeholder="Enter your email address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="form-input-field"
-                />
-                <button type="submit" className="form-submit-button">
-                  Submit
-                </button>
-              </form>
+              <>
+                <form onSubmit={handleSubmit} className="footer-form">
+                  <input
+                    type="email"
+                    required
+                    placeholder="Enter your email address"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="form-input-field"
+                  />
+                  <button type="submit" className="form-submit-button">
+                    Submit
+                  </button>
+                </form>
+                <p style={{ margin: '10px 0 0 0', fontSize: '12px', color: 'rgba(255, 255, 255, 0.4)', lineHeight: 1.5 }}>
+                  By subscribing, you agree to receive updates in accordance with our{' '}
+                  <Link to="/datenschutz" style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
+              </>
             )}
 
-            {/* Office Locations (Interactive Hover: Scale, Ambient Glow & Color Transition) */}
+            {/* Office Locations (Direct External Google Maps Links — Zero Third-Party Embeds) */}
             <div style={{ marginTop: 'clamp(56px, 6vw, 84px)', display: 'flex', flexDirection: 'column', gap: 'clamp(24px, 2.8vw, 38px)' }}>
-              <div
-                role="button"
-                tabIndex={0}
+              <a
+                href={OFFICE_DATA.berlin.externalMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="footer-office-item"
-                onClick={() => setActiveOffice('berlin')}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    setActiveOffice('berlin');
-                  }
-                }}
+                style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
+                aria-label="Open Berlin (HQ) in Google Maps"
               >
                 <div className="footer-office-glow" />
                 <div className="footer-office-title">
-                  Berlin (HQ)
+                  Berlin (HQ) <span style={{ fontSize: '0.85em', opacity: 0.6 }}>↗</span>
                 </div>
                 <div className="footer-office-address">
                   Bismarckstraße 10-12, 10625 Berlin, Germany
                 </div>
-              </div>
+              </a>
 
-              <div
-                role="button"
-                tabIndex={0}
+              <a
+                href={OFFICE_DATA.seoul.externalMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="footer-office-item"
-                onClick={() => setActiveOffice('seoul')}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    setActiveOffice('seoul');
-                  }
-                }}
+                style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
+                aria-label="Open Seoul Office in Google Maps"
               >
                 <div className="footer-office-glow" />
                 <div className="footer-office-title">
-                  Seoul Office
+                  Seoul Office <span style={{ fontSize: '0.85em', opacity: 0.6 }}>↗</span>
                 </div>
                 <div className="footer-office-address">
                   Saimdang-ro 8-gil 13, Seocho-gu, Seoul, Korea
                 </div>
-              </div>
+              </a>
             </div>
           </div>
         </div>
@@ -213,70 +197,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-
-      {/* Office Map Lightbox Pop-up Modal */}
-      {activeOffice && OFFICE_DATA[activeOffice] && (
-        <div
-          className="office-modal-overlay"
-          onClick={() => setActiveOffice(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${OFFICE_DATA[activeOffice].name} Map`}
-        >
-          <div
-            className={`office-modal-content is-${activeOffice}`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Minimal Floating Close Button */}
-            <button
-              type="button"
-              className="office-close-btn-float"
-              onClick={() => setActiveOffice(null)}
-              aria-label="Close"
-              title="Close"
-            >
-              ✕
-            </button>
-
-            {/* Direct Map Area */}
-            <div className="office-modal-media-area">
-              <iframe
-                title={`${OFFICE_DATA[activeOffice].name} Map`}
-                src={OFFICE_DATA[activeOffice].embedUrl}
-                className="office-map-frame"
-                loading="lazy"
-                allowFullScreen
-              />
-            </div>
-
-            {/* Minimal Bottom Info Bar */}
-            <div className="office-modal-minimal-footer">
-              <div>
-                <div className="office-minimal-title">
-                  {OFFICE_DATA[activeOffice].name}
-                </div>
-                <div className="office-minimal-address">
-                  {OFFICE_DATA[activeOffice].address}
-                </div>
-              </div>
-
-              {/* Direct External Map Link */}
-              <div className="office-minimal-actions">
-                <a
-                  href={OFFICE_DATA[activeOffice].externalMapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="office-minimal-ext-icon"
-                  title="Open in Google Maps"
-                  aria-label="Open in Google Maps"
-                >
-                  <span style={{ marginRight: '4px', fontSize: '12.5px' }}>Open Maps</span>↗
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </footer>
   );
 }
