@@ -517,6 +517,8 @@ export default function HomeView() {
                   src={post.image}
                   alt={post.title}
                   className="feed-img-minimal"
+                  loading="lazy"
+                  decoding="async"
                   style={post.imageStyle}
                 />
               );

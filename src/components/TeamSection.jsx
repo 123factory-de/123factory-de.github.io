@@ -167,7 +167,14 @@ export default function TeamSection({ showFullHeader = true }) {
             {teamMembers.map((member, idx) => (
               <div key={idx} className="team-card">
                 <div className="team-img-wrapper">
-                  <img src={member.image} alt={member.name} className="team-img" draggable="false" />
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="team-img"
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                  />
                   {/* Name and role overlay directly on top of photo */}
                   <div className="team-overlay">
                     <h3 className="team-overlay-name">{member.name}</h3>
@@ -202,7 +209,7 @@ export default function TeamSection({ showFullHeader = true }) {
         {showFullHeader && (
           <div className="scroll-reveal-block stagger-4" style={{ display: 'flex', justifyContent: 'center', marginTop: 'clamp(56px, 6.5vw, 96px)' }}>
             <Link to="/team" className="btn-minimal-capsule">
-              More
+              About Us
             </Link>
           </div>
         )}

@@ -62,6 +62,9 @@ export default function Navbar() {
               <img
                 src="/123-logo.png"
                 alt="123 Factory Logo"
+                width="61"
+                height="32"
+                decoding="async"
                 style={{
                   height: '32px',
                   width: 'auto',

@@ -1462,7 +1462,7 @@ export default function StudioView() {
               Mobani European Sales Platform · mobani.eu
             </span>
             <a
-              href="https://www.mobani.eu/"
+              href="https://mobani.eu"
               target="_blank"
               rel="noopener noreferrer"
               className="startups-btn-primary"

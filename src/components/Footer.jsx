@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import BeehiivNewsletterForm from './BeehiivNewsletterForm';
 
 const OFFICE_DATA = {
@@ -20,15 +20,20 @@ const OFFICE_DATA = {
 };
 
 export default function Footer() {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
+
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-grid">
           {/* Column 1: Home Link, Contact Email & Social Logos */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(36px, 4.5vw, 60px)' }}>
-            <Link to="/" className="side-nav-home-link" style={{ fontSize: '16px', letterSpacing: '-0.01em' }}>
-              ← Home
-            </Link>
+            {!isHome && (
+              <Link to="/" className="side-nav-home-link" style={{ fontSize: '16px', letterSpacing: '-0.01em' }}>
+                ← Home
+              </Link>
+            )}
 
             {/* Contact Email */}
             <div>
