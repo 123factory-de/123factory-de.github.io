@@ -37,6 +37,11 @@ const teamMembers = [
     role: 'Software Engineer',
     image: '/gyedong-jeon.jpg',
   },
+  {
+    name: 'Kiara Jihyung Yoo',
+    role: 'Project Manager',
+    image: '/kiara-yoo.jpg',
+  },
 ];
 
 export default function TeamSection({ showFullHeader = true }) {
