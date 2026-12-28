@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import BeehiivNewsletterForm from './BeehiivNewsletterForm';
+import { OPEN_COOKIE_SETTINGS_EVENT } from './CookieConsentBanner';
 
 const OFFICE_DATA = {
   berlin: {
@@ -157,6 +158,21 @@ export default function Footer() {
               <div className="footer-legal-glow" />
               <span className="footer-legal-text">Datenschutz</span>
             </Link>
+            <span style={{ color: 'rgba(255, 255, 255, 0.78)', userSelect: 'none' }} aria-hidden="true">•</span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
+              className="footer-legal-link"
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                font: 'inherit',
+                cursor: 'pointer',
+              }}
+            >
+              <span className="footer-legal-text">Cookie Settings</span>
+            </button>
           </div>
 
           <div style={{ color: 'rgba(255, 255, 255, 0.78)', fontSize: '13px' }}>

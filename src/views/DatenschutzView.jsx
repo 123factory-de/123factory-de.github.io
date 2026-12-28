@@ -468,6 +468,7 @@ export default function DatenschutzView() {
           <a href="#newsletter" className="datenschutz-nav-chip">{lang === 'de' ? '7. Newsletter' : '7. Newsletter'}</a>
           <a href="#rechte" className="datenschutz-nav-chip">{lang === 'de' ? '8. Ihre Rechte' : '8. Your Rights'}</a>
           <a href="#sicherheit" className="datenschutz-nav-chip">{lang === 'de' ? '9. Datensicherheit (SSL)' : '9. Security & SSL'}</a>
+          <a href="#aktualitaet" className="datenschutz-nav-chip">{lang === 'de' ? '10. Änderungen' : '10. Updates'}</a>
         </div>
 
         {/* Content Body */}

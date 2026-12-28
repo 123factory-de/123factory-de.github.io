@@ -148,7 +148,7 @@ export default function BeehiivNewsletterForm() {
           to="/datenschutz"
           style={{ color: 'rgba(255, 255, 255, 0.82)', textDecoration: 'underline', textUnderlineOffset: '2px' }}
         >
-          Privacy Policy
+          Datenschutz
         </Link>
         .
       </p>

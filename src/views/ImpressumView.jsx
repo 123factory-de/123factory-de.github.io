@@ -209,13 +209,14 @@ export default function ImpressumView() {
         }
 
         .impressum-nav-chip {
-          font-size: 12px;
-          color: rgba(255, 255, 255, 0.6);
+          font-size: 11.5px;
+          color: rgba(255, 255, 255, 0.65);
           background: rgba(255, 255, 255, 0.04);
           border: 1px solid rgba(255, 255, 255, 0.08);
-          padding: 6px 12px;
+          padding: 5px 10px;
           border-radius: 4px;
           text-decoration: none;
+          white-space: nowrap;
           transition: all 0.2s ease;
         }
 
