@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
+import BeehiivNewsletterForm from './BeehiivNewsletterForm';
 
 const OFFICE_DATA = {
   berlin: {
@@ -19,17 +20,6 @@ const OFFICE_DATA = {
 };
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (email) {
-      setSubmitted(true);
-      setEmail('');
-    }
-  };
-
   return (
     <footer className="footer">
       <div className="container">
@@ -104,40 +94,7 @@ export default function Footer() {
 
           {/* Column 2: Newsletter Form & Office Locations */}
           <div>
-            <div className="footer-form-title">Join our mailing list</div>
-            {submitted ? (
-              <p style={{ color: '#fffbe9', fontSize: '15px', padding: '12px 0' }}>
-                Thank you! You have been subscribed.
-              </p>
-            ) : (
-              <>
-                <form onSubmit={handleSubmit} className="footer-form">
-                  <label htmlFor="footer-newsletter-email" className="visually-hidden">
-                    Email address for newsletter
-                  </label>
-                  <input
-                    id="footer-newsletter-email"
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="Enter your email address"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="form-input-field"
-                  />
-                  <button type="submit" className="form-submit-button" aria-label="Subscribe to newsletter">
-                    Submit
-                  </button>
-                </form>
-                <p style={{ margin: '10px 0 0 0', fontSize: '12px', color: 'rgba(255, 255, 255, 0.72)', lineHeight: 1.5 }}>
-                  By subscribing, you agree to receive updates in accordance with our{' '}
-                  <Link to="/datenschutz" style={{ color: 'rgba(255, 255, 255, 0.82)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
-                    Privacy Policy
-                  </Link>
-                  .
-                </p>
-              </>
-            )}
+            <BeehiivNewsletterForm />
 
             {/* Office Locations (Direct External Google Maps Links — Zero Third-Party Embeds) */}
             <div style={{ marginTop: 'clamp(56px, 6vw, 84px)', display: 'flex', flexDirection: 'column', gap: 'clamp(24px, 2.8vw, 38px)' }}>
