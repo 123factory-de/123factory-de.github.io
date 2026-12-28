@@ -15,6 +15,7 @@ Add the 123 Factory COMEUP 2026 participation post to the Feed as a December 10,
 - Included the 123 Factory and Korelya Capital Korea participation, booth location, German corporate invitation, holiday message, and 2027 callout.
 - Restored the Korea Embassy Germany recap in the Feed data and removed the duplicate entry.
 - Preserved existing Feed card and article detail layouts.
+- Replaced the placeholder hero and added the three uploaded COMEUP 2026 photos throughout the article with descriptive alt text and captions.
 
 ## Verification
 
