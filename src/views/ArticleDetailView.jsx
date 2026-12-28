@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { FEED_POSTS } from '../data/feedData';
+import { FULL_FEED_ARTICLE_CONTENT } from '../data/feedArticleFullContent';
 import NotFoundView from './NotFoundView';
 
 export default function ArticleDetailView() {
@@ -46,6 +47,8 @@ export default function ArticleDetailView() {
   // Kicker text at top (Category label: e.g. "OPEN CALL", "EVENT", "INSIGHTS", "RECAP")
   const kicker = (post.category?.label || post.categoryType || 'INSIGHTS').toUpperCase();
   const pillCategory = post.category?.label || post.categoryType || 'Insights';
+
+  const articleContent = FULL_FEED_ARTICLE_CONTENT[post.slug] || post.content;
 
   return (
     <main className="eb-article-page">
@@ -309,6 +312,17 @@ export default function ArticleDetailView() {
           line-height: 1.12;
           letter-spacing: -0.01em;
           text-transform: uppercase;
+          color: #111111;
+          margin: 48px 0 20px 0;
+        }
+
+        /* Complete Article Headings */
+        .eb-section-heading {
+          font-family: 'Anton', 'Impact', sans-serif;
+          font-size: clamp(24px, 2.3vw, 32px);
+          font-weight: 400;
+          line-height: 1.12;
+          letter-spacing: -0.01em;
           color: #111111;
           margin: 48px 0 20px 0;
         }
@@ -593,6 +607,26 @@ export default function ArticleDetailView() {
           color: #777777;
           font-weight: 500;
         }
+
+        /* Inline Source Photographs */
+        .eb-inline-photo {
+          width: 100%;
+          margin: 36px 0;
+        }
+
+        .eb-inline-photo img {
+          width: 100%;
+          height: auto;
+          display: block;
+          border-radius: 2px;
+        }
+
+        .eb-inline-photo figcaption {
+          margin-top: 10px;
+          font-size: 12.5px;
+          line-height: 1.5;
+          color: #666666;
+        }
       `}</style>
 
       <div className="eb-container">
@@ -720,7 +754,7 @@ export default function ArticleDetailView() {
 
           {/* Right Column: Editorial Body */}
           <article className="eb-content-col">
-            {post.content.map((block, idx) => {
+            {articleContent.map((block, idx) => {
               if (block.type === 'lead') {
                 return (
                   <p key={idx} className="eb-lead-para">
@@ -763,6 +797,21 @@ export default function ArticleDetailView() {
                       ))}
                     </ul>
                   </div>
+                );
+              }
+              if (idx === 0 && block.type === 'heading') {
+                return null;
+              }
+              if (block.type === 'image') {
+                return (
+                  <figure key={idx} className="eb-inline-photo">
+                    <img
+                      src={block.src}
+                      alt={block.alt || ''}
+                      loading="lazy"
+                    />
+                    {block.caption && <figcaption>{block.caption}</figcaption>}
+                  </figure>
                 );
               }
               return null;
