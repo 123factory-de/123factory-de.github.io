@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import WorldOfficeMap from '../components/WorldOfficeMap';
+import StatCounter from '../components/StatCounter';
+import { ECOSYSTEM_STATS } from '../data/statsData';
 
 // 18 Partners Data from Home Marquee
 const ALL_PARTNERS = [
@@ -284,38 +286,6 @@ const ACCELERATOR_STEPS = [
     statLabel: 'Follow-On Co-Investment',
   },
 ];
-
-// Helper Animated Counter Component
-function AnimatedStatCounter({ value, inView }) {
-  const [displayValue, setDisplayValue] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    const target = parseInt(value, 10);
-    if (isNaN(target)) return;
-
-    let start = 0;
-    const duration = 1400;
-    const startTime = performance.now();
-
-    const updateCount = (currentTime) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      setDisplayValue(Math.floor(ease * target));
-
-      if (progress < 1) {
-        requestAnimationFrame(updateCount);
-      } else {
-        setDisplayValue(target);
-      }
-    };
-
-    requestAnimationFrame(updateCount);
-  }, [inView, value]);
-
-  return <span>{displayValue}+</span>;
-}
 
 function formatOfficeTime(timeZone) {
   try {
@@ -983,26 +953,24 @@ export default function TeamView() {
           max-width: 620px;
         }
 
-        /* Expanding Horizontal Accordion Metric Cards with Color Hover & Detail Reveal */
+        /* 4-Column Single-Row Desktop Ecosystem Metric Cards with Color Hover & Detail Reveal */
         .ecosystem-metrics-grid {
-          display: flex;
-          gap: clamp(14px, 1.4vw, 22px);
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: clamp(12px, 1.4vw, 22px);
           width: 100%;
           box-sizing: border-box;
           margin-top: clamp(24px, 3vw, 48px);
-          min-height: 500px;
         }
 
-        @media (max-width: 1024px) {
+        @media (max-width: 768px) {
           .ecosystem-metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            min-height: auto;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
           }
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 520px) {
           .ecosystem-metrics-grid {
             grid-template-columns: 1fr;
             gap: 16px;
@@ -1011,9 +979,8 @@ export default function TeamView() {
 
         .metric-photo-card {
           position: relative;
-          flex: 1;
           min-width: 0;
-          height: clamp(480px, 34vw, 540px);
+          height: clamp(420px, 33vw, 530px);
           border-radius: 12px;
           overflow: hidden;
           border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1021,33 +988,31 @@ export default function TeamView() {
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          padding: clamp(24px, 2.2vw, 36px);
+          padding: clamp(18px, 2vw, 34px);
           box-sizing: border-box;
           cursor: default;
-          transition: flex 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                      opacity 0.45s ease,
+          transition: opacity 0.4s ease,
                       border-color 0.4s ease,
                       transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
                       box-shadow 0.4s ease;
         }
 
-        @media (min-width: 1025px) {
+        @media (min-width: 769px) {
           .metric-photo-card:hover {
-            flex: 2.85;
+            transform: translateY(-4px);
             border-color: var(--card-accent, rgba(255, 255, 255, 0.45));
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 32px var(--card-glow, rgba(255, 255, 255, 0.08));
           }
 
           .ecosystem-metrics-grid:hover .metric-photo-card:not(:hover) {
-            flex: 0.72;
-            opacity: 0.65;
+            opacity: 0.72;
           }
         }
 
-        @media (max-width: 1024px) {
+        @media (max-width: 768px) {
           .metric-photo-card {
             height: auto;
-            min-height: 380px;
+            min-height: 360px;
           }
         }
 
@@ -1126,7 +1091,7 @@ export default function TeamView() {
 
         .metric-photo-number {
           font-family: var(--font-sans);
-          font-size: clamp(48px, 4.4vw, 70px);
+          font-size: clamp(36px, 4vw, 68px);
           font-weight: 800;
           line-height: 0.95;
           letter-spacing: -0.04em;
@@ -1138,7 +1103,7 @@ export default function TeamView() {
 
         .metric-photo-label {
           font-family: var(--font-sans);
-          font-size: clamp(15px, 1.2vw, 18px);
+          font-size: clamp(14px, 1.15vw, 18px);
           font-weight: 600;
           color: #FFFFFF;
           line-height: 1.35;
@@ -1149,30 +1114,30 @@ export default function TeamView() {
 
         .metric-photo-desc {
           font-family: var(--font-sans);
-          font-size: clamp(13.5px, 1.05vw, 15px);
-          line-height: 1.65;
+          font-size: clamp(13px, 1vw, 14.5px);
+          line-height: 1.6;
           color: rgba(255, 255, 255, 0.88);
           letter-spacing: -0.01em;
           word-break: keep-all;
           max-width: 640px;
-          margin-top: 16px;
+          margin-top: 14px;
         }
 
-        @media (min-width: 1025px) {
+        @media (min-width: 769px) {
           .metric-photo-desc {
             opacity: 0;
             max-height: 0;
             overflow: hidden;
             transform: translateY(12px);
             pointer-events: none;
-            transition: opacity 0.4s ease 0.12s,
-                        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+            transition: opacity 0.4s ease 0.08s,
+                        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.08s,
                         max-height 0.45s ease;
           }
 
           .metric-photo-card:hover .metric-photo-desc {
             opacity: 1;
-            max-height: 180px;
+            max-height: 220px;
             transform: translateY(0);
             pointer-events: auto;
           }
@@ -2243,140 +2208,44 @@ export default function TeamView() {
           </p>
         </div>
 
-        {/* 4 HORIZONTAL ACCORDION METRIC CARDS WITH COLOR HOVER & EXPANDED DETAIL */}
+        {/* 4 METRIC CARDS IN ONE HORIZONTAL ROW ON DESKTOP */}
         <div className="about-container-wide">
           <div className="ecosystem-metrics-grid">
-            {/* CARD 1: 100+ Workshops & Executive Seminars */}
-            <div
-              className="metric-photo-card"
-              style={{
-                '--card-accent': '#3CC79B',
-                '--card-glow': 'rgba(60, 199, 155, 0.22)',
-              }}
-            >
-              <div className="metric-photo-bg-wrap">
-                <img
-                  src="/corporates/corporate-hero.jpg"
-                  alt="Workshops & Executive Seminars"
-                  className="metric-photo-img"
-                  loading="lazy"
-                />
-                <div className="metric-photo-overlay" />
-              </div>
-              <div className="metric-photo-content">
-                <div className="metric-photo-tag">01 // WORKSHOPS</div>
-                <div className="metric-photo-text-block">
-                  <div className="metric-photo-number">
-                    <AnimatedStatCounter value={100} inView={metricsInView} />
-                  </div>
-                  <div className="metric-photo-label">
-                    Workshops & Executive Seminars
-                  </div>
-                  <div className="metric-photo-desc">
-                    Tailored bilateral masterclasses, C-level executive roundtables, and cross-border innovation sprints aligning German industrial leaders with Korean deep-tech pioneers.
+            {ECOSYSTEM_STATS.map((stat) => (
+              <div
+                key={stat.key}
+                className="metric-photo-card"
+                style={{
+                  '--card-accent': stat.aboutAccent,
+                  '--card-glow': stat.aboutGlow,
+                }}
+              >
+                <div className="metric-photo-bg-wrap">
+                  <img
+                    src={stat.aboutImage}
+                    alt={stat.aboutLabel}
+                    className="metric-photo-img"
+                    loading="lazy"
+                  />
+                  <div className="metric-photo-overlay" />
+                </div>
+                <div className="metric-photo-content">
+                  <div className="metric-photo-tag">{stat.aboutTag}</div>
+                  <div className="metric-photo-text-block">
+                    <div className="metric-photo-number">
+                      <StatCounter
+                        value={stat.value}
+                        suffix={stat.suffix}
+                        active={metricsInView}
+                        duration={1400}
+                      />
+                    </div>
+                    <div className="metric-photo-label">{stat.aboutLabel}</div>
+                    <div className="metric-photo-desc">{stat.aboutDesc}</div>
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* CARD 2: 200+ Matchmaking & Industry Showcases */}
-            <div
-              className="metric-photo-card"
-              style={{
-                '--card-accent': '#E550CE',
-                '--card-glow': 'rgba(229, 80, 206, 0.22)',
-              }}
-            >
-              <div className="metric-photo-bg-wrap">
-                <img
-                  src="/corporates/scouting-demoday.jpg"
-                  alt="Matchmaking & Industry Showcases"
-                  className="metric-photo-img"
-                  loading="lazy"
-                />
-                <div className="metric-photo-overlay" />
-              </div>
-              <div className="metric-photo-content">
-                <div className="metric-photo-tag">02 // SHOWCASES</div>
-                <div className="metric-photo-text-block">
-                  <div className="metric-photo-number">
-                    <AnimatedStatCounter value={200} inView={metricsInView} />
-                  </div>
-                  <div className="metric-photo-label">
-                    Matchmaking & Industry Showcases
-                  </div>
-                  <div className="metric-photo-desc">
-                    Curated demo days, closed-door corporate pitching sessions, and 1-on-1 bilateral buyer matchmaking connecting pre-vetted scaleups directly with European enterprise buyers.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* CARD 3: 300+ Go-to-Market & Market Access */}
-            <div
-              className="metric-photo-card"
-              style={{
-                '--card-accent': '#2D9CDB',
-                '--card-glow': 'rgba(45, 156, 219, 0.22)',
-              }}
-            >
-              <div className="metric-photo-bg-wrap">
-                <img
-                  src="/startups/startups-scaleups.jpg"
-                  alt="Go-to-Market & Market Access"
-                  className="metric-photo-img"
-                  loading="lazy"
-                />
-                <div className="metric-photo-overlay" />
-              </div>
-              <div className="metric-photo-content">
-                <div className="metric-photo-tag">03 // MARKET ACCESS</div>
-                <div className="metric-photo-text-block">
-                  <div className="metric-photo-number">
-                    <AnimatedStatCounter value={300} inView={metricsInView} />
-                  </div>
-                  <div className="metric-photo-label">
-                    Go-to-Market & Market Access
-                  </div>
-                  <div className="metric-photo-desc">
-                    Full-lifecycle market entry: local entity formation, European and Asian regulatory roadmaps, commercial pilot deployment, and localized enterprise sales distribution.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* CARD 4: 400+ Strategic Insights & Market Intelligence */}
-            <div
-              className="metric-photo-card"
-              style={{
-                '--card-accent': '#FFAB00',
-                '--card-glow': 'rgba(255, 171, 0, 0.22)',
-              }}
-            >
-              <div className="metric-photo-bg-wrap">
-                <img
-                  src="/about/about-hero-keynote.jpg"
-                  alt="Strategic Insights & Market Intelligence"
-                  className="metric-photo-img"
-                  loading="lazy"
-                />
-                <div className="metric-photo-overlay" />
-              </div>
-              <div className="metric-photo-content">
-                <div className="metric-photo-tag">04 // INTELLIGENCE</div>
-                <div className="metric-photo-text-block">
-                  <div className="metric-photo-number">
-                    <AnimatedStatCounter value={400} inView={metricsInView} />
-                  </div>
-                  <div className="metric-photo-label">
-                    Strategic Insights & Market Intelligence
-                  </div>
-                  <div className="metric-photo-desc">
-                    Actionable deep-tech scouting dossiers, proprietary cross-border intelligence briefs, and strategic venture landscape assessments for corporate decision-makers.
-                  </div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
