@@ -63,7 +63,7 @@ export const FEED_POSTS = [
     readTime: '18 min read',
     categoryType: 'Insights',
     category: { label: 'Insights', emoji: '🛡️', color: '#6366F1', bg: 'rgba(99, 102, 241, 0.15)', border: 'rgba(99, 102, 241, 0.35)' },
-    image: '/news-article-images/ai-cybersecurity/01.webp',
+    image: '/news-article-images/ai-cybersecurity/02.webp',
     excerpt: 'Investment is accelerating in European cybersecurity and AI-control startups such as Aikido Security and White Circle as AI agents become faster and security regulation expands.',
     tags: ['#Cybersecurity', '#AI', '#AikidoSecurity', '#WhiteCircle', '#EuropeanStartups'],
     linkedinUrl: 'https://bizhankook.com/articles/ai-cybersecurity-startups-attract-investment.html',
