@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { FEED_POSTS } from '../data/feedData';
+import { NEW_FEED_ARTICLE_CONTENT } from '../data/newFeedArticleContent';
 import { FULL_FEED_ARTICLE_CONTENT } from '../data/feedArticleFullContent';
 import NotFoundView from './NotFoundView';
 
@@ -36,6 +37,7 @@ export default function ArticleDetailView() {
 
   if (!post) return <NotFoundView />;
 
+  const articleContent = NEW_FEED_ARTICLE_CONTENT[post.slug] || FULL_FEED_ARTICLE_CONTENT[post.slug] || post.content;
   const relatedPosts = FEED_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   const handleCopyLink = () => {
@@ -47,8 +49,6 @@ export default function ArticleDetailView() {
   // Kicker text at top (Category label: e.g. "OPEN CALL", "EVENT", "INSIGHTS", "RECAP")
   const kicker = (post.category?.label || post.categoryType || 'INSIGHTS').toUpperCase();
   const pillCategory = post.category?.label || post.categoryType || 'Insights';
-
-  const articleContent = FULL_FEED_ARTICLE_CONTENT[post.slug] || post.content;
 
   return (
     <main className="eb-article-page">
@@ -312,17 +312,6 @@ export default function ArticleDetailView() {
           line-height: 1.12;
           letter-spacing: -0.01em;
           text-transform: uppercase;
-          color: #111111;
-          margin: 48px 0 20px 0;
-        }
-
-        /* Complete Article Headings */
-        .eb-section-heading {
-          font-family: 'Anton', 'Impact', sans-serif;
-          font-size: clamp(24px, 2.3vw, 32px);
-          font-weight: 400;
-          line-height: 1.12;
-          letter-spacing: -0.01em;
           color: #111111;
           margin: 48px 0 20px 0;
         }
@@ -608,7 +597,7 @@ export default function ArticleDetailView() {
           font-weight: 500;
         }
 
-        /* Inline Source Photographs */
+        /* Inline Source Photo Styles */
         .eb-inline-photo {
           width: 100%;
           margin: 36px 0;
@@ -799,17 +788,10 @@ export default function ArticleDetailView() {
                   </div>
                 );
               }
-              if (idx === 0 && block.type === 'heading') {
-                return null;
-              }
               if (block.type === 'image') {
                 return (
                   <figure key={idx} className="eb-inline-photo">
-                    <img
-                      src={block.src}
-                      alt={block.alt || ''}
-                      loading="lazy"
-                    />
+                    <img src={block.src} alt={block.alt} />
                     {block.caption && <figcaption>{block.caption}</figcaption>}
                   </figure>
                 );
