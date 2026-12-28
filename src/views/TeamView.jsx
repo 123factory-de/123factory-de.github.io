@@ -221,6 +221,11 @@ const TEAM_MEMBERS = [
     role: 'Software Engineer',
     image: '/gyedong-jeon.jpg',
   },
+  {
+    name: 'Kiara Jihyung Yoo',
+    role: 'Project Manager',
+    image: '/kiara-yoo.jpg',
+  },
 ];
 
 // 6 PSL-Style Accelerator Stages
