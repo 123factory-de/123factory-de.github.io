@@ -505,7 +505,10 @@ export default function HomeView() {
       <section className="section" style={{ padding: 'clamp(90px, 10vw, 160px) 0', background: 'transparent', border: 'none' }}>
         <div className="feed-minimal-container">
           <div className="feed-grid-minimal">
-            {FEED_POSTS.slice(0, 3).map((post, idx) => {
+            {[...FEED_POSTS]
+              .sort((a, b) => (b.dateIso || '').localeCompare(a.dateIso || ''))
+              .slice(0, 3)
+              .map((post, idx) => {
               const catType = post.categoryType || (idx === 2 ? 'Insights' : 'Press');
               const isExt = Boolean(post.externalUrl);
 
