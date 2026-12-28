@@ -97,7 +97,7 @@ export default function Footer() {
             <BeehiivNewsletterForm />
 
             {/* Office Locations (Direct External Google Maps Links — Zero Third-Party Embeds) */}
-            <div style={{ marginTop: 'clamp(56px, 6vw, 84px)', display: 'flex', flexDirection: 'column', gap: 'clamp(24px, 2.8vw, 38px)' }}>
+            <div style={{ marginTop: 'clamp(72px, 7.5vw, 108px)', display: 'flex', flexDirection: 'column', gap: 'clamp(24px, 2.8vw, 38px)' }}>
               <a
                 href={OFFICE_DATA.berlin.externalMapUrl}
                 target="_blank"

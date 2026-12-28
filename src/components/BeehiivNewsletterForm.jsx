@@ -14,7 +14,7 @@ const BEEHIIV_FORMS = {
     id: '698acf95-9223-435e-9c34-ed7dcaba60a3',
     label: 'EU Newsletter',
     ariaLabel: 'Switch newsletter form to EU Newsletter (German)',
-    description: 'For EU readers: Korean startup, industry, and investment news, in German.',
+    description: 'For EU readers: Korean startup, industry, and investment news, in English.',
   },
 };
 
@@ -142,7 +142,7 @@ export default function BeehiivNewsletterForm() {
         <div ref={containerRef} className="beehiiv-embed-mount" />
       </div>
 
-      <p style={{ margin: '10px 0 0 0', fontSize: '12px', color: 'rgba(255, 255, 255, 0.72)', lineHeight: 1.5 }}>
+      <p style={{ margin: '14px 0 0 0', fontSize: '12px', color: 'rgba(255, 255, 255, 0.72)', lineHeight: 1.55 }}>
         By subscribing, you agree to receive updates in accordance with our{' '}
         <Link
           to="/datenschutz"
@@ -160,14 +160,14 @@ export default function BeehiivNewsletterForm() {
           justify-content: space-between;
           flex-wrap: wrap;
           gap: 10px 12px;
-          margin-bottom: 10px;
+          margin-bottom: 14px;
         }
 
         .beehiiv-region-desc {
-          margin: 0 0 14px 0;
+          margin: 0 0 18px 0;
           font-family: var(--font-sans, 'Inter', sans-serif);
           font-size: 13px;
-          line-height: 1.5;
+          line-height: 1.6;
           color: rgba(255, 255, 255, 0.72);
           word-break: keep-all;
         }
