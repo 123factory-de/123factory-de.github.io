@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://123factory-de.github.io/sitemap.xml

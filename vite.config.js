@@ -1,8 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { getAllKnownRoutePaths, resolveSeoMetadata } from './src/data/seoData.js'
+import {
+  buildNotFoundMeta,
+  buildSitemapXml,
+  getAllKnownRoutePaths,
+  resolveSeoMetadata,
+} from './src/data/seoData.js'
 
 function escapeHtmlAttr(value) {
   return String(value)
@@ -19,17 +24,19 @@ function escapeHtmlText(value) {
     .replace(/>/g, '&gt;')
 }
 
-function injectRouteHead(baseHtml, pathname) {
-  const seo = resolveSeoMetadata(pathname)
+function injectRouteHead(baseHtml, pathname, seoOverride) {
+  const seo = seoOverride || resolveSeoMetadata(pathname)
   const titleText = escapeHtmlText(seo.title)
   const titleAttr = escapeHtmlAttr(seo.title)
   const descAttr = escapeHtmlAttr(seo.description)
   const urlAttr = escapeHtmlAttr(seo.canonicalUrl)
   const imgAttr = escapeHtmlAttr(seo.ogImage)
   const typeAttr = escapeHtmlAttr(seo.ogType)
+  const robotsAttr = escapeHtmlAttr(seo.robots || 'index, follow')
 
   let html = baseHtml
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${titleText}</title>`)
+    .replace(/<meta name="robots" content="[^"]*"\s*\/?>/, `<meta name="robots" content="${robotsAttr}" />`)
     .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${descAttr}" />`)
     .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${urlAttr}" />`)
     .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${titleAttr}" />`)
@@ -54,30 +61,54 @@ function injectRouteHead(baseHtml, pathname) {
   return html
 }
 
-// Generates per-route static index.html files with exact <head> metadata for
-// social crawlers & search engines on GitHub Pages, plus dist/404.html fallback.
+// GitHub Pages SPA routing strategy:
+// 1. Every known route (static pages + all feed articles) gets its own
+//    dist/<route>/index.html, so direct visits and refreshes return HTTP 200
+//    with route-specific <head> metadata.
+// 2. Unknown paths fall through to dist/404.html, which is the same SPA shell
+//    (noindex). React Router boots from it and renders <NotFoundView />, so the
+//    browser URL is preserved and no redirect hack is required.
+// 3. sitemap.xml is generated from seoData.js + feedData.js on every build.
 function spaStaticSeoAndFallback() {
   return {
-    name: 'spa-static-seo-and-404-fallback',
-    apply: 'build',
+    name: 'spa-static-seo-sitemap-and-404',
+    configureServer(server) {
+      // Serve the generated sitemap in dev too (robots.txt is static in public/).
+      server.middlewares.use('/sitemap.xml', (_req, res) => {
+        res.setHeader('Content-Type', 'application/xml; charset=utf-8')
+        res.end(buildSitemapXml())
+      })
+    },
     closeBundle() {
       const dist = resolve(__dirname, 'dist')
       const indexPath = resolve(dist, 'index.html')
-      const baseHtml = readFileSync(indexPath, 'utf-8')
+      let baseHtml
+      try {
+        baseHtml = readFileSync(indexPath, 'utf-8')
+      } catch {
+        return // not a production build output
+      }
 
-      // Ensure root index.html is synced with Home metadata
+      // Root index.html with Home metadata
       writeFileSync(indexPath, injectRouteHead(baseHtml, '/'), 'utf-8')
 
-      // Copy 404.html fallback for any dynamic/unlisted client routes
-      copyFileSync(indexPath, resolve(dist, '404.html'))
+      // 404.html: SPA shell with "Page not found" metadata (noindex)
+      writeFileSync(
+        resolve(dist, '404.html'),
+        injectRouteHead(baseHtml, '/404', buildNotFoundMeta('/404')),
+        'utf-8'
+      )
 
-      // Generate dist/<route>/index.html for all known static and article routes
+      // dist/<route>/index.html for all known static and article routes
       for (const routePath of getAllKnownRoutePaths()) {
         if (routePath === '/') continue
         const routeDir = resolve(dist, routePath.replace(/^\/+/, ''))
         mkdirSync(routeDir, { recursive: true })
         writeFileSync(resolve(routeDir, 'index.html'), injectRouteHead(baseHtml, routePath), 'utf-8')
       }
+
+      // sitemap.xml auto-generated from route list + FEED_POSTS
+      writeFileSync(resolve(dist, 'sitemap.xml'), buildSitemapXml(), 'utf-8')
     },
   }
 }

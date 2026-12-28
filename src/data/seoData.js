@@ -249,23 +249,17 @@ export function resolveSeoMetadata(pathname = '/') {
     }
     const post = FEED_POSTS.find((p) => p.slug === slug);
     if (post) {
-      return buildArticleMeta(post);
+      return { ...buildArticleMeta(post), robots: 'index, follow' };
     }
-    // Unknown article slug redirects to /feed
-    const feedMeta = STATIC_PAGE_META.feed;
-    return {
-      title: feedMeta.title,
-      description: clampMetaDescription(feedMeta.description, 150),
-      canonicalUrl: buildCanonicalUrl(feedMeta.canonicalPath),
-      ogType: feedMeta.ogType,
-      ogImage: DEFAULT_OG_IMAGE,
-      twitterCard: 'summary_large_image',
-      jsonLd: null,
-    };
+    // Unknown article slug renders the 404 page
+    return buildNotFoundMeta(normalized);
   }
 
-  const pageKey = ROUTE_TO_PAGE_KEY[normalized] || 'home';
-  const base = STATIC_PAGE_META[pageKey] || STATIC_PAGE_META.home;
+  const pageKey = ROUTE_TO_PAGE_KEY[normalized];
+  if (!pageKey) {
+    return buildNotFoundMeta(normalized);
+  }
+  const base = STATIC_PAGE_META[pageKey];
 
   return {
     title: base.title,
@@ -275,7 +269,73 @@ export function resolveSeoMetadata(pathname = '/') {
     ogImage: DEFAULT_OG_IMAGE,
     twitterCard: 'summary_large_image',
     jsonLd: base.jsonLd || null,
+    robots: 'index, follow',
   };
+}
+
+/**
+ * Metadata for unknown routes (404). Marked `noindex` so search engines skip it.
+ */
+export function buildNotFoundMeta(pathname = '/404') {
+  return {
+    title: `Page not found — ${SITE_NAME}`,
+    description: 'The page you are looking for does not exist or may have been moved. Return to the 123 Factory homepage.',
+    canonicalUrl: buildCanonicalUrl(pathname),
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+    twitterCard: 'summary_large_image',
+    jsonLd: null,
+    robots: 'noindex, follow',
+    isNotFound: true,
+  };
+}
+
+/**
+ * Canonical routes listed in sitemap.xml (legacy aliases excluded).
+ * Feed article entries are generated automatically from FEED_POSTS.
+ */
+export const SITEMAP_STATIC_ROUTES = [
+  { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/about', changefreq: 'monthly', priority: '0.8' },
+  { path: '/startups', changefreq: 'monthly', priority: '0.8' },
+  { path: '/corporates', changefreq: 'monthly', priority: '0.8' },
+  { path: '/feed', changefreq: 'weekly', priority: '0.8' },
+  { path: '/impressum', changefreq: 'yearly', priority: '0.3' },
+  { path: '/datenschutz', changefreq: 'yearly', priority: '0.3' },
+  { path: '/agb', changefreq: 'yearly', priority: '0.3' },
+];
+
+export function buildSitemapXml(lastmod = new Date().toISOString().slice(0, 10)) {
+  const staticEntries = SITEMAP_STATIC_ROUTES.map((r) => ({
+    loc: buildCanonicalUrl(r.path),
+    lastmod,
+    changefreq: r.changefreq,
+    priority: r.priority,
+  }));
+
+  const articleEntries = FEED_POSTS.map((post) => ({
+    loc: buildCanonicalUrl(`/feed/${post.slug}`),
+    lastmod: post.dateIso || lastmod,
+    changefreq: 'monthly',
+    priority: '0.6',
+  }));
+
+  const escapeXml = (s) =>
+    String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+
+  const urls = [...staticEntries, ...articleEntries]
+    .map(
+      (e) =>
+        `  <url>\n    <loc>${escapeXml(e.loc)}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
 /**

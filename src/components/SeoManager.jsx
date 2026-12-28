@@ -49,6 +49,7 @@ export default function SeoManager() {
 
     upsertMetaTag('name', 'description', seo.description);
     upsertMetaTag('name', 'theme-color', THEME_COLOR);
+    upsertMetaTag('name', 'robots', seo.robots || 'index, follow');
     upsertLinkTag('canonical', seo.canonicalUrl);
 
     // Open Graph

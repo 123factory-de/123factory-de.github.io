@@ -17,6 +17,7 @@ import AgbView from './views/AgbView';
 import ImpressumView from './views/ImpressumView';
 import DatenschutzView from './views/DatenschutzView';
 import AudiShowcaseView from './views/AudiShowcaseView';
+import NotFoundView from './views/NotFoundView';
 
 // Helper component to scroll to top on route change
 function ScrollToTop() {
@@ -59,7 +60,7 @@ export default function App() {
         <Route path="/imprint" element={<ImpressumView />} />
         <Route path="/datenschutz" element={<DatenschutzView />} />
         <Route path="/privacy" element={<DatenschutzView />} />
-        <Route path="*" element={<HomeView />} />
+        <Route path="*" element={<NotFoundView />} />
       </Routes>
       <Footer />
     </div>

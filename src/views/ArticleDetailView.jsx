@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { FEED_POSTS } from '../data/feedData';
+import NotFoundView from './NotFoundView';
 
 export default function ArticleDetailView() {
   const { slug } = useParams();
-  const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
   const [entered, setEntered] = useState(false);
 
@@ -33,14 +33,7 @@ export default function ArticleDetailView() {
 
   const post = FEED_POSTS.find((p) => p.slug === slug);
 
-  // If post not found, redirect to feed
-  useEffect(() => {
-    if (!post) {
-      navigate('/feed', { replace: true });
-    }
-  }, [post, navigate]);
-
-  if (!post) return null;
+  if (!post) return <NotFoundView />;
 
   const relatedPosts = FEED_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
