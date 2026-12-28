@@ -209,7 +209,7 @@ export default function TeamSection({ showFullHeader = true }) {
         {showFullHeader && (
           <div className="scroll-reveal-block stagger-4" style={{ display: 'flex', justifyContent: 'center', marginTop: 'clamp(56px, 6.5vw, 96px)' }}>
             <Link to="/team" className="btn-minimal-capsule">
-              More
+              About Us
             </Link>
           </div>
         )}
