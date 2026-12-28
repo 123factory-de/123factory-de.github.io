@@ -1,8 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  FALLBACK_OPEN_INNOVATION_PROGRAMS,
+  fetchOpenInnovationPrograms,
+} from '../data/openInnovationData';
 
 export default function StudioView() {
   const [activeTab, setActiveTab] = useState('overview');
+  const [openInnovationPrograms, setOpenInnovationPrograms] = useState(
+    FALLBACK_OPEN_INNOVATION_PROGRAMS
+  );
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchOpenInnovationPrograms(4, controller.signal).then((programs) => {
+      if (!controller.signal.aborted && programs.length > 0) {
+        setOpenInnovationPrograms(programs);
+      }
+    });
+    return () => controller.abort();
+  }, []);
 
   const navItems = [
     { id: 'overview', label: 'Overview' },
@@ -1319,119 +1336,36 @@ export default function StudioView() {
             </a>
           </div>
 
-          {/* Corporate Pilots Grid */}
+          {/* Corporate Pilots Grid (Live from Open Innovation Hub with fallback defaults) */}
           <div className="startups-pilots-grid">
-            {/* 1. Corbion */}
-            <div className="startups-pilot-item">
-              <div className="startups-pilot-header">
-                <span className="startups-pilot-corp">Corbion</span>
-                <span className="startups-pilot-status">Always Open</span>
+            {openInnovationPrograms.map((program) => (
+              <div key={program.id} className="startups-pilot-item">
+                <div className="startups-pilot-header">
+                  <span className="startups-pilot-corp">{program.corp}</span>
+                  <span className="startups-pilot-status">{program.status}</span>
+                </div>
+                <h4 className="startups-pilot-title">{program.title}</h4>
+                <p className="startups-pilot-desc">{program.desc}</p>
+                <div className="startups-pilot-tags">
+                  {program.tags.map((tag) => (
+                    <span key={tag} className="startups-pilot-tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="startups-pilot-footer">
+                  <span>{program.location}</span>
+                  <a
+                    href={program.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="startups-pilot-link"
+                  >
+                    Explore Program →
+                  </a>
+                </div>
               </div>
-              <h4 className="startups-pilot-title">Corbion Open Innovation</h4>
-              <p className="startups-pilot-desc">
-                Open innovation program focused on sustainable algae fermentation, biochemicals, and circular bio-ingredients.
-              </p>
-              <div className="startups-pilot-tags">
-                <span className="startups-pilot-tag">Bio-Ingredients</span>
-                <span className="startups-pilot-tag">Biochemicals</span>
-                <span className="startups-pilot-tag">Circular Economy</span>
-              </div>
-              <div className="startups-pilot-footer">
-                <span>Netherlands</span>
-                <a
-                  href="https://openinnovation.123factory.de/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="startups-pilot-link"
-                >
-                  Explore Program →
-                </a>
-              </div>
-            </div>
-
-            {/* 2. Enel Group */}
-            <div className="startups-pilot-item">
-              <div className="startups-pilot-header">
-                <span className="startups-pilot-corp">Enel Group</span>
-                <span className="startups-pilot-status">Active Call</span>
-              </div>
-              <h4 className="startups-pilot-title">Enel Open Innovability®</h4>
-              <p className="startups-pilot-desc">
-                Seeking deep-tech solutions for grid resilience, clean energy storage, and industrial decarbonization.
-              </p>
-              <div className="startups-pilot-tags">
-                <span className="startups-pilot-tag">Grid Resilience</span>
-                <span className="startups-pilot-tag">Energy Systems</span>
-                <span className="startups-pilot-tag">Decarbonization</span>
-              </div>
-              <div className="startups-pilot-footer">
-                <span>Italy / Pan-Europe</span>
-                <a
-                  href="https://openinnovation.123factory.de/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="startups-pilot-link"
-                >
-                  Explore Program →
-                </a>
-              </div>
-            </div>
-
-            {/* 3. Google for Startups */}
-            <div className="startups-pilot-item">
-              <div className="startups-pilot-header">
-                <span className="startups-pilot-corp">Google for Startups</span>
-                <span className="startups-pilot-status">Cohort 2026</span>
-              </div>
-              <h4 className="startups-pilot-title">Accelerator Europe</h4>
-              <p className="startups-pilot-desc">
-                Three-month equity-free acceleration for seed to Series A startups solving climate and enterprise challenges using AI.
-              </p>
-              <div className="startups-pilot-tags">
-                <span className="startups-pilot-tag">AI & ML</span>
-                <span className="startups-pilot-tag">DeepTech</span>
-                <span className="startups-pilot-tag">Enterprise Cloud</span>
-              </div>
-              <div className="startups-pilot-footer">
-                <span>Germany / UK</span>
-                <a
-                  href="https://openinnovation.123factory.de/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="startups-pilot-link"
-                >
-                  Explore Program →
-                </a>
-              </div>
-            </div>
-
-            {/* 4. Lufthansa Group */}
-            <div className="startups-pilot-item">
-              <div className="startups-pilot-header">
-                <span className="startups-pilot-corp">Lufthansa Group</span>
-                <span className="startups-pilot-status">Rolling Pilot</span>
-              </div>
-              <h4 className="startups-pilot-title">Innovation Hub Challenges</h4>
-              <p className="startups-pilot-desc">
-                Scouting venture-ready technologies in multimodal logistics, synthetic fuels, and autonomous airport operations.
-              </p>
-              <div className="startups-pilot-tags">
-                <span className="startups-pilot-tag">Aviation</span>
-                <span className="startups-pilot-tag">Logistics</span>
-                <span className="startups-pilot-tag">SAF Fuels</span>
-              </div>
-              <div className="startups-pilot-footer">
-                <span>Germany / Switzerland</span>
-                <a
-                  href="https://openinnovation.123factory.de/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="startups-pilot-link"
-                >
-                  Explore Program →
-                </a>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
