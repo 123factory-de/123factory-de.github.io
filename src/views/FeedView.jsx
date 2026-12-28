@@ -47,7 +47,11 @@ export default function FeedView() {
     { label: 'Open Call', value: 'Open Call' },
   ];
 
-  const filteredPosts = FEED_POSTS.filter((post) => {
+  const sortedPosts = [...FEED_POSTS].sort((a, b) =>
+    (b.dateIso || '').localeCompare(a.dateIso || '')
+  );
+
+  const filteredPosts = sortedPosts.filter((post) => {
     const postCat = post.category?.label || post.categoryType || '';
     const active = activeCategory.toLowerCase();
 
@@ -64,7 +68,11 @@ export default function FeedView() {
     return matchesCategory && matchesSearch;
   });
 
-  const featuredPost = FEED_POSTS[0];
+  const featuredPost = sortedPosts[0];
+  const showFeatured = activeCategory === 'All' && !searchQuery && Boolean(featuredPost);
+  const gridPosts = showFeatured
+    ? filteredPosts.filter((post) => post.slug !== featuredPost.slug)
+    : filteredPosts;
 
   return (
     <main className="feed-ivory-page">
@@ -435,7 +443,7 @@ export default function FeedView() {
       {/* Main Stories Content Area - Flush with 1400px Header */}
       <div className="feed-content-container">
         {/* Top Featured Story Banner (Wide format) */}
-        {activeCategory === 'All' && !searchQuery && featuredPost && (
+        {showFeatured && (
           featuredPost.externalUrl ? (
             <a
               href={featuredPost.externalUrl}
@@ -488,7 +496,7 @@ export default function FeedView() {
 
         {/* Reference-Styled Borderless Editorial Grid */}
         <div className="editorial-stories-grid">
-          {filteredPosts.map((post, idx) => {
+          {gridPosts.map((post, idx) => {
             const cardInner = (
               <>
                 {/* 1. Large 16:10 Photo */}
