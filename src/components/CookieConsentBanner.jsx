@@ -3,17 +3,31 @@ import { Link } from 'react-router-dom';
 
 const CONSENT_STORAGE_KEY = '123factory_cookie_consent';
 const ATTRIBUTION_SCRIPT_SRC = 'https://subscribe-forms.beehiiv.com/attribution.js';
+const CF_BEACON_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
+const CF_BEACON_CONFIG = JSON.stringify({
+  token: 'f58e319c74b84c0c81c6cafe4e5f2f22',
+  spa: true,
+});
 export const OPEN_COOKIE_SETTINGS_EVENT = '123factory:open-cookie-settings';
 
-function loadAttributionScriptOnce() {
+function loadAnalyticsScriptsOnce() {
   if (typeof document === 'undefined') return;
-  if (document.querySelector(`script[src="${ATTRIBUTION_SCRIPT_SRC}"]`)) return;
 
-  const script = document.createElement('script');
-  script.type = 'text/javascript';
-  script.async = true;
-  script.src = ATTRIBUTION_SCRIPT_SRC;
-  document.body.appendChild(script);
+  if (!document.querySelector(`script[src="${ATTRIBUTION_SCRIPT_SRC}"]`)) {
+    const attributionScript = document.createElement('script');
+    attributionScript.type = 'text/javascript';
+    attributionScript.async = true;
+    attributionScript.src = ATTRIBUTION_SCRIPT_SRC;
+    document.body.appendChild(attributionScript);
+  }
+
+  if (!document.querySelector(`script[src="${CF_BEACON_SRC}"]`)) {
+    const cfScript = document.createElement('script');
+    cfScript.type = 'module';
+    cfScript.src = CF_BEACON_SRC;
+    cfScript.setAttribute('data-cf-beacon', CF_BEACON_CONFIG);
+    document.body.appendChild(cfScript);
+  }
 }
 
 function readStoredConsent() {
@@ -32,7 +46,7 @@ export default function CookieConsentBanner() {
   useEffect(() => {
     const saved = readStoredConsent();
     if (saved === 'accepted') {
-      loadAttributionScriptOnce();
+      loadAnalyticsScriptsOnce();
       setVisible(false);
     } else if (saved === 'rejected') {
       setVisible(false);
@@ -52,7 +66,7 @@ export default function CookieConsentBanner() {
       // ignore storage errors
     }
     if (choice === 'accepted') {
-      loadAttributionScriptOnce();
+      loadAnalyticsScriptsOnce();
     }
     setVisible(false);
   };
