@@ -1,5 +1,55 @@
 export const FEED_POSTS = [
   {
+    slug: 'korea-embassy-germany-career-entrepreneurship-session',
+    title: 'Sharing Insights, Opening Doors, and Connecting Opportunities in Germany',
+    subtitle: '123 Factory CEO Eunseo Yi joined the Embassy of the Republic of Korea in Germany to share lessons on building a career and startup in Berlin.',
+    date: 'Nov 27, 2026',
+    dateIso: '2026-11-27',
+    author: '123 Factory Team',
+    authorRole: 'Global Ecosystem Team',
+    readTime: '3 min read',
+    categoryType: 'Recap',
+    category: {
+      label: 'Recap',
+      emoji: '🇩🇪',
+      color: '#10B981',
+      bg: 'rgba(16, 185, 129, 0.15)',
+      border: 'rgba(16, 185, 129, 0.35)',
+    },
+    image: '/eunseo-yi.jpg',
+    excerpt: 'The Embassy of the Republic of Korea in Germany hosted a special session for Korean students and job seekers, featuring 123 Factory CEO Eunseo Yi.',
+    tags: ['#123Factory', '#BerlinStartupEcosystem', '#KoreanStartups', '#Germany', '#Entrepreneurship', '#CareerDevelopment'],
+    content: [
+      {
+        type: 'lead',
+        text: 'The Embassy of the Republic of Korea in Germany recently hosted a special session for Korean students and job seekers in Germany, bringing practical career and entrepreneurship guidance directly to the community.',
+      },
+      {
+        type: 'paragraph',
+        text: '123 Factory CEO Eunseo Yi was invited as a guest speaker to share the journey of 123 Factory, from its founding and growth to key milestones across the Korea-Germany startup ecosystem.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Drawing on her personal experience in Berlin, Eunseo shared practical insights for participants considering careers in Germany or exploring entrepreneurial opportunities. Her talk covered the realities of starting something new in an unfamiliar environment, finding relevant networks, and taking the first steps with confidence.',
+      },
+      {
+        type: 'quote',
+        text: 'Starting something new in an unfamiliar environment is never easy. Sharing experiences and lessons learned can help others take their first steps with greater confidence.',
+        author: 'Eunseo Yi, CEO, 123 Factory',
+      },
+      {
+        type: 'callout',
+        title: 'Our Commitment',
+        text: 'At 123 Factory, we will continue to connect Korea and Germany, foster meaningful opportunities, and contribute to the growth of Berlin’s startup ecosystem.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Thank you to the Embassy of the Republic of Korea in Germany for the invitation and for creating space for open discussion, meaningful exchange, and the next generation of Korean talent in Germany.',
+      },
+    ],
+    relatedSlugs: ['asiaberlin-masterclass-build-global', 'korea-mobility-technologies-stuttgart'],
+  },
+  {
     slug: 'korea-germany-bio-healthcare-partnering-day-2026',
     title: '2026 KOR-DEU Innovation Bio & Healthcare Partnering Day in Frankfurt',
     subtitle: 'Curated partnering, hospital PoCs, and clinical collaboration between selected Korean bio & healthcare companies and leading German clusters, hospitals, and research institutes.',
