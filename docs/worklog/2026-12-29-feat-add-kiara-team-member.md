@@ -12,7 +12,10 @@ Add a new Project Manager member to the team roster along with a cropped portrai
 ## Changes
 
 - Cropped the uploaded event photo to a clean `600×695` portrait saved at `public/kiara-yoo.jpg` centered on the team member and removing the foreground distraction.
-- `src/views/TeamView.jsx`: Added the new Project Manager entry (`Kiara Jihyung Yoo`) to `TEAM_MEMBERS`.
+- `src/views/TeamView.jsx`:
+  - Added the new Project Manager entry (`Kiara Jihyung Yoo`) to `TEAM_MEMBERS`.
+  - Updated `.about-team-grid` from a 3-column grid to a 4×2 desktop grid (`repeat(4, 1fr)`).
+  - Added per-member `imagePosition` support and increased headroom for `Eunseo Yi`, `Kyung Jae Leon Kim`, and `June Kim` in the square card crop.
 - `src/components/TeamSection.jsx`: Added the matching entry to the homepage `teamMembers` carousel.
 
 ## Verification

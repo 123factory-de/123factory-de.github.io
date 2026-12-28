@@ -179,6 +179,7 @@ const TEAM_MEMBERS = [
     role: 'Founder & CEO',
     location: 'Berlin / Seoul',
     image: '/eunseo-yi.jpg',
+    imagePosition: 'center 18%',
     bio: 'Pioneering cross-border venture models between Germany and Korea. Former innovation advisor connecting Asian deep tech with European DAX 40 leaders.',
   },
   {
@@ -186,6 +187,7 @@ const TEAM_MEMBERS = [
     role: 'Director of Communications',
     location: 'Berlin / Seoul',
     image: '/kyungjae-kim.jpg',
+    imagePosition: 'center 12%',
     bio: 'Leading strategic communications, international narrative architecture, and institutional investor relations across Asian and European ecosystems.',
   },
   {
@@ -193,6 +195,7 @@ const TEAM_MEMBERS = [
     role: 'Partnership & Operations Manager',
     location: 'Seoul / Berlin',
     image: '/june-kim.jpg',
+    imagePosition: 'center 12%',
     bio: 'Driving enterprise partnerships, cross-border pilot execution, and startup acceleration programs across healthcare, mobility, and industrial tech.',
   },
   {
@@ -1348,11 +1351,11 @@ export default function TeamView() {
           flex-shrink: 0;
         }
 
-        /* Team Section Grid */
+        /* Team Section Grid (4x2 on desktop) */
         .about-team-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: clamp(24px, 3.5vw, 44px);
+          grid-template-columns: repeat(4, 1fr);
+          gap: clamp(20px, 2.6vw, 34px);
           margin-top: 0;
         }
 
@@ -2364,7 +2367,12 @@ export default function TeamView() {
             {TEAM_MEMBERS.map((member) => (
               <div key={member.name} className="about-team-card" tabIndex={0} aria-label={`${member.name}, ${member.role}`}>
                 <div className="about-team-img-wrap">
-                  <img src={member.image} alt={member.name} loading="lazy" />
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    loading="lazy"
+                    style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
+                  />
                   <div className="about-team-overlay">
                     <h3 className="about-team-name">{member.name}</h3>
                     <p className="about-team-role">{member.role}</p>
