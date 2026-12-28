@@ -18,7 +18,8 @@ Replace the footer newsletter form with beehiiv embedded subscribe forms support
 
 - `src/components/BeehiivNewsletterForm.jsx`:
   - Implemented region detection prioritizing `localStorage` (`123factory_newsletter_region`), then `Asia/Seoul` timezone, then `navigator.languages` / `navigator.language` starting with `ko`, defaulting to `de`.
-  - Added a compact `KR / DE` toggle and mounted only the active `https://subscribe-forms.beehiiv.com/v3/loader.js` script with the corresponding `data-beehiiv-form` ID.
+  - Added a compact `KR Newsletter` / `EU Newsletter` toggle with clear active brand-amber styling (`#FFAB00`, bold text) and dynamic one-line descriptions matching the selected edition.
+  - Mounted only the active `https://subscribe-forms.beehiiv.com/v3/loader.js` script with the corresponding `data-beehiiv-form` ID.
   - Added a `52px` shimmer skeleton placeholder to prevent blank space/layout shift until the embed mounts.
 - `src/components/Footer.jsx`:
   - Replaced the mock newsletter `<form>` with `<BeehiivNewsletterForm />` without altering the rest of the footer layout.

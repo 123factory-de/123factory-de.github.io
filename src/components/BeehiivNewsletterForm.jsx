@@ -6,13 +6,15 @@ const STORAGE_KEY = '123factory_newsletter_region';
 const BEEHIIV_FORMS = {
   kr: {
     id: '76fb61f6-ecee-4a83-80d2-88fa7f9b91c2',
-    label: 'KR',
-    ariaLabel: 'Switch newsletter form to Korean',
+    label: 'KR Newsletter',
+    ariaLabel: 'Switch newsletter form to KR Newsletter (Korean)',
+    description: '한국 독자를 위한 한국어 뉴스레터예요. 유럽 스타트업·산업·투자 소식을 전합니다.',
   },
   de: {
     id: '698acf95-9223-435e-9c34-ed7dcaba60a3',
-    label: 'DE',
-    ariaLabel: 'Switch newsletter form to German',
+    label: 'EU Newsletter',
+    ariaLabel: 'Switch newsletter form to EU Newsletter (German)',
+    description: 'For EU readers: Korean startup, industry, and investment news, in German.',
   },
 };
 
@@ -127,6 +129,10 @@ export default function BeehiivNewsletterForm() {
         </div>
       </div>
 
+      <p className="beehiiv-region-desc">
+        {BEEHIIV_FORMS[region].description}
+      </p>
+
       <div className="beehiiv-form-slot">
         {!isLoaded && (
           <div className="beehiiv-form-skeleton" aria-hidden="true">
@@ -152,8 +158,18 @@ export default function BeehiivNewsletterForm() {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
-          margin-bottom: 16px;
+          flex-wrap: wrap;
+          gap: 10px 12px;
+          margin-bottom: 10px;
+        }
+
+        .beehiiv-region-desc {
+          margin: 0 0 14px 0;
+          font-family: var(--font-sans, 'Inter', sans-serif);
+          font-size: 13px;
+          line-height: 1.5;
+          color: rgba(255, 255, 255, 0.72);
+          word-break: keep-all;
         }
 
         .beehiiv-region-toggle {
@@ -162,22 +178,23 @@ export default function BeehiivNewsletterForm() {
           background: rgba(255, 255, 255, 0.06);
           border: 1px solid rgba(255, 255, 255, 0.14);
           border-radius: 9999px;
-          padding: 2px;
+          padding: 3px;
           flex-shrink: 0;
         }
 
         .beehiiv-region-btn {
           background: transparent;
           border: none;
-          color: rgba(255, 255, 255, 0.58);
+          color: rgba(255, 255, 255, 0.62);
           font-family: var(--font-sans, 'Inter', sans-serif);
           font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.06em;
-          padding: 4px 10px;
+          font-weight: 500;
+          letter-spacing: 0.02em;
+          padding: 5px 12px;
           border-radius: 9999px;
           cursor: pointer;
-          transition: background-color 0.2s ease, color 0.2s ease;
+          white-space: nowrap;
+          transition: background-color 0.2s ease, color 0.2s ease, font-weight 0.2s ease;
         }
 
         .beehiiv-region-btn:hover {
@@ -185,8 +202,9 @@ export default function BeehiivNewsletterForm() {
         }
 
         .beehiiv-region-btn.is-active {
-          background: rgba(255, 255, 255, 0.92);
+          background: #FFAB00;
           color: #141414;
+          font-weight: 700;
         }
 
         .beehiiv-form-slot {
