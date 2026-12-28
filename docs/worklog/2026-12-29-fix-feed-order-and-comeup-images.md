@@ -11,6 +11,7 @@ request-source: chat, 2026-12-29
 2. Sort the entire Feed in reverse-chronological order (newest first).
 3. For *123 Factory at COMEUP 2026: Building Bridges from Seoul to Europe*, use the landscape second photo as the thumbnail and swap the first and second photos inside the article body.
 4. For *Big Money Floods into Startups Building “Cyber Shields” in the AI Era*, use the second in-article photo (`02.webp`) as the thumbnail.
+5. For *Sharing Insights, Opening Doors, and Connecting Opportunities in Germany*, replace the article photos with the 3 uploaded event photos.
 
 ## Changes
 
@@ -21,6 +22,7 @@ request-source: chat, 2026-12-29
   - Updated the COMEUP 2026 article thumbnail `image` from `/news-article-images/comeup-2026/03.jpg` (portrait) to `/news-article-images/comeup-2026/01.jpg` (landscape, 2048×1536).
   - Swapped the first and second image blocks in `content` so `01.jpg` appears first and `03.jpg` appears second (keeping `02.jpg` third).
   - Updated the *Cyber Shields* (`ai-cybersecurity-startups-attract-investment`) article thumbnail `image` from `/news-article-images/ai-cybersecurity/01.webp` to `/news-article-images/ai-cybersecurity/02.webp`.
+  - Added the 3 uploaded event photos under `public/news-article-images/korea-embassy-2026/` (`01.jpg`, `02.jpg`, `03.jpg`) and wired them as the thumbnail and in-article images for *Sharing Insights, Opening Doors, and Connecting Opportunities in Germany*.
 
 ## Verification
 
