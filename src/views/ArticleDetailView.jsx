@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { FEED_POSTS } from '../data/feedData';
+import { NEW_FEED_ARTICLE_CONTENT } from '../data/newFeedArticleContent';
+import { FULL_FEED_ARTICLE_CONTENT } from '../data/feedArticleFullContent';
 import NotFoundView from './NotFoundView';
 
 export default function ArticleDetailView() {
@@ -35,6 +37,7 @@ export default function ArticleDetailView() {
 
   if (!post) return <NotFoundView />;
 
+  const articleContent = NEW_FEED_ARTICLE_CONTENT[post.slug] || FULL_FEED_ARTICLE_CONTENT[post.slug] || post.content;
   const relatedPosts = FEED_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   const handleCopyLink = () => {
@@ -593,6 +596,26 @@ export default function ArticleDetailView() {
           color: #777777;
           font-weight: 500;
         }
+
+        /* Inline Source Photo Styles */
+        .eb-inline-photo {
+          width: 100%;
+          margin: 36px 0;
+        }
+
+        .eb-inline-photo img {
+          width: 100%;
+          height: auto;
+          display: block;
+          border-radius: 2px;
+        }
+
+        .eb-inline-photo figcaption {
+          margin-top: 10px;
+          font-size: 12.5px;
+          line-height: 1.5;
+          color: #666666;
+        }
       `}</style>
 
       <div className="eb-container">
@@ -720,7 +743,7 @@ export default function ArticleDetailView() {
 
           {/* Right Column: Editorial Body */}
           <article className="eb-content-col">
-            {post.content.map((block, idx) => {
+            {articleContent.map((block, idx) => {
               if (block.type === 'lead') {
                 return (
                   <p key={idx} className="eb-lead-para">
@@ -763,6 +786,14 @@ export default function ArticleDetailView() {
                       ))}
                     </ul>
                   </div>
+                );
+              }
+              if (block.type === 'image') {
+                return (
+                  <figure key={idx} className="eb-inline-photo">
+                    <img src={block.src} alt={block.alt} />
+                    {block.caption && <figcaption>{block.caption}</figcaption>}
+                  </figure>
                 );
               }
               return null;
