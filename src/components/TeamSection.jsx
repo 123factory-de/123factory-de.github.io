@@ -167,7 +167,14 @@ export default function TeamSection({ showFullHeader = true }) {
             {teamMembers.map((member, idx) => (
               <div key={idx} className="team-card">
                 <div className="team-img-wrapper">
-                  <img src={member.image} alt={member.name} className="team-img" draggable="false" />
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="team-img"
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                  />
                   {/* Name and role overlay directly on top of photo */}
                   <div className="team-overlay">
                     <h3 className="team-overlay-name">{member.name}</h3>
