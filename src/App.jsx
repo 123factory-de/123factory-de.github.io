@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SeoManager from './components/SeoManager';
+import CookieConsentBanner from './components/CookieConsentBanner';
 
 // Route-level code splitting so each page loads only the JS it needs
 const HomeView = lazy(() => import('./views/HomeView'));
@@ -65,6 +66,7 @@ export default function App() {
         </Routes>
       </Suspense>
       <Footer />
+      <CookieConsentBanner />
     </div>
   );
 }
