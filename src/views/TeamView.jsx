@@ -1424,7 +1424,9 @@ export default function TeamView() {
           pointer-events: none;
         }
 
-        .about-team-card:hover .about-team-overlay {
+        .about-team-card:hover .about-team-overlay,
+        .about-team-card:focus-visible .about-team-overlay,
+        .about-team-card:focus-within .about-team-overlay {
           opacity: 1;
           transform: translateY(0);
         }
@@ -1931,7 +1933,7 @@ export default function TeamView() {
           color: #0A0A0A;
           font-family: var(--font-sans);
           font-size: 15px;
-          font-weight: 600;
+          font-weight:  600;
           letter-spacing: -0.01em;
           padding: 18px 36px;
           text-decoration: none;
@@ -2355,7 +2357,7 @@ export default function TeamView() {
 
           <div className="about-team-grid">
             {TEAM_MEMBERS.map((member) => (
-              <div key={member.name} className="about-team-card">
+              <div key={member.name} className="about-team-card" tabIndex={0} aria-label={`${member.name}, ${member.role}`}>
                 <div className="about-team-img-wrap">
                   <img src={member.image} alt={member.name} loading="lazy" />
                   <div className="about-team-overlay">

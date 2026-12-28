@@ -384,6 +384,7 @@ export default function AudiShowcaseView() {
                   className="audi-search-clear"
                   onClick={() => setSearchQuery('')}
                   title="Clear search"
+                  aria-label="Clear search"
                 >
                   ✕
                 </button>
@@ -607,6 +608,7 @@ export default function AudiShowcaseView() {
                   className="audi-modal-close-btn"
                   onClick={() => setActiveCompany(null)}
                   title="Close (ESC)"
+                  aria-label="Close startup details"
                 >
                   ✕
                 </button>
