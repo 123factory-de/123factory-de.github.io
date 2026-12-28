@@ -1,51 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
-
-const STATS = [
-  {
-    key: 'workshops',
-    n: 100,
-    label: ['Workshops &', 'Executive Seminars'],
-    color: '#4BB395',
-    left: '6%',
-    top: '22%',
-    floatDelay: '0s',
-    floatDuration: '6.5s',
-  },
-  {
-    key: 'matchmaking',
-    n: 200,
-    label: ['Matchmaking &', 'Industry Showcases'],
-    color: '#E550CE',
-    left: '32%',
-    top: '56%',
-    floatDelay: '-2.4s',
-    floatDuration: '7.2s',
-  },
-  {
-    key: 'gtm',
-    n: 300,
-    label: ['GtM &', 'Market Access'],
-    color: '#2D9CDB',
-    left: '58%',
-    top: '14%',
-    floatDelay: '-4.2s',
-    floatDuration: '5.8s',
-  },
-  {
-    key: 'insights',
-    n: 400,
-    label: ['Strategic Insights &', 'Market Intelligence'],
-    color: '#FFAB00',
-    left: '82%',
-    top: '46%',
-    floatDelay: '-1.8s',
-    floatDuration: '6.8s',
-  },
-];
+import { ECOSYSTEM_STATS } from '../data/statsData';
+import StatCounter from './StatCounter';
 
 function useInView(ref) {
   const [seen, setSeen] = useState(false);
   useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') {
+      setSeen(true);
+      return;
+    }
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -60,36 +23,9 @@ function useInView(ref) {
   return seen;
 }
 
-function Count({ to, run }) {
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    if (!run) return;
-    let raf, start;
-    const tick = (t) => {
-      start ??= t;
-      const p = Math.min((t - start) / 1600, 1);
-      setV(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [run, to]);
-  return <>{v}+</>;
-}
-
-function cityTime(tz) {
-  return new Date().toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' });
-}
-
 export default function StatOrbs() {
   const ref = useRef(null);
   const seen = useInView(ref);
-  const [now, setNow] = useState({ b: cityTime('Europe/Berlin'), s: cityTime('Asia/Seoul') });
-
-  useEffect(() => {
-    const id = setInterval(() => setNow({ b: cityTime('Europe/Berlin'), s: cityTime('Asia/Seoul') }), 15000);
-    return () => clearInterval(id);
-  }, []);
 
   return (
     <>
@@ -106,6 +42,7 @@ export default function StatOrbs() {
                       transform 1.5s cubic-bezier(0.16, 1, 0.3, 1),
                       filter 1.4s cubic-bezier(0.16, 1, 0.3, 1);
           will-change: opacity, transform, filter;
+          cursor: default;
         }
         .orb-wrap.in {
           opacity: 1;
@@ -127,7 +64,6 @@ export default function StatOrbs() {
           cursor: default;
           user-select: none;
         }
-        .orb-wrap { cursor: default; }
         .orb-n { font-weight: 700; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.035em; line-height: 1; margin-bottom: 8px; }
         .orb-l { font-weight: 500; font-size: clamp(11px, 0.95vw, 14px); line-height: 1.35; letter-spacing: -0.01em; padding: 0 14px; }
         @media (max-width: 720px) {
@@ -135,6 +71,9 @@ export default function StatOrbs() {
           .orb-wrap { position: static; }
         }
       `}</style>
+      <noscript>
+        <style>{`.orb-wrap { opacity: 1 !important; transform: none !important; filter: none !important; }`}</style>
+      </noscript>
 
       {/* Stat orbs */}
       <section
@@ -145,9 +84,9 @@ export default function StatOrbs() {
         }}
       >
         <div ref={ref} className="container orb-field">
-          {STATS.map((s, i) => (
+          {ECOSYSTEM_STATS.map((s, i) => (
             <div
-              key={s.n}
+              key={s.key}
               className={`orb-wrap ${seen ? 'in' : ''}`}
               style={{
                 transitionDelay: `${i * 0.18 + 0.15}s`,
@@ -158,14 +97,16 @@ export default function StatOrbs() {
               <div
                 className="orb"
                 style={{
-                  background: s.color,
+                  background: s.orbColor,
                   animationDelay: s.floatDelay,
                   animationDuration: s.floatDuration,
-                  boxShadow: `0 20px 60px -20px ${s.color}88`,
+                  boxShadow: `0 20px 60px -20px ${s.orbColor}88`,
                 }}
               >
-                <div className="orb-n"><Count to={s.n} run={seen} /></div>
-                <div className="orb-l">{s.label[0]}<br />{s.label[1]}</div>
+                <div className="orb-n">
+                  <StatCounter value={s.value} suffix={s.suffix} active={seen} duration={1600} />
+                </div>
+                <div className="orb-l">{s.orbLabel[0]}<br />{s.orbLabel[1]}</div>
               </div>
             </div>
           ))}
