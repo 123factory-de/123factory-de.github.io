@@ -266,6 +266,8 @@ export default function StudioView() {
           border: 1.5px solid transparent;
           background: transparent;
           box-sizing: border-box;
+          text-decoration: none;
+          color: inherit;
           transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
         }
 
@@ -274,6 +276,12 @@ export default function StudioView() {
           background-color: rgba(255, 171, 0, 0.03);
           box-shadow: 0 10px 30px rgba(255, 171, 0, 0.08);
           transform: translateY(-3px);
+        }
+
+        .startups-program-card:focus-visible {
+          border-color: #FFAB00;
+          background-color: rgba(255, 171, 0, 0.03);
+          box-shadow: 0 10px 30px rgba(255, 171, 0, 0.08);
         }
 
         .startups-program-title {
@@ -893,47 +901,47 @@ export default function StudioView() {
 
           {/* 6 Programs Quick Jump Grid */}
           <div className="startups-programs-grid">
-            <div className="startups-program-card" onClick={() => scrollToSection('early-stage')}>
+            <a href="#early-stage" className="startups-program-card" onClick={(event) => { event.preventDefault(); scrollToSection('early-stage'); }}>
               <h2 className="startups-program-title">Early-Stage Support</h2>
               <p className="startups-program-desc">
                 Product-market fit validation, German ICP definition, and soft-landing pad in Berlin.
               </p>
-            </div>
+            </a>
 
-            <div className="startups-program-card" onClick={() => scrollToSection('scaleups')}>
-              <h2 className="startups-program-title">Accelerators & Scale-ups</h2>
+            <a href="#scaleups" className="startups-program-card" onClick={(event) => { event.preventDefault(); scrollToSection('scaleups'); }}>
+              <h2 className="startups-program-title">Accelerators &amp; Scale-ups</h2>
               <p className="startups-program-desc">
                 Technical validation, CE/GDPR compliance readiness, and commercial revenue acceleration.
               </p>
-            </div>
+            </a>
 
-            <div className="startups-program-card" onClick={() => scrollToSection('funding')}>
-              <h2 className="startups-program-title">Funding & Investment</h2>
+            <a href="#funding" className="startups-program-card" onClick={(event) => { event.preventDefault(); scrollToSection('funding'); }}>
+              <h2 className="startups-program-title">Funding &amp; Investment</h2>
               <p className="startups-program-desc">
                 Precision fundraising strategy, investor matchmaking roadshows, and deal structuring.
               </p>
-            </div>
+            </a>
 
-            <div className="startups-program-card" onClick={() => scrollToSection('funding-db')}>
-              <h2 className="startups-program-title">Bilateral R&D (Funding DB)</h2>
+            <a href="#funding-db" className="startups-program-card" onClick={(event) => { event.preventDefault(); scrollToSection('funding-db'); }}>
+              <h2 className="startups-program-title">Bilateral R&amp;D (Funding DB)</h2>
               <p className="startups-program-desc">
-                Structured intelligence tracking European and bilateral R&D grants for tech ventures.
+                Structured intelligence tracking European and bilateral R&amp;D grants for tech ventures.
               </p>
-            </div>
+            </a>
 
-            <div className="startups-program-card" onClick={() => scrollToSection('open-innovation')}>
-              <h2 className="startups-program-title">Corporate Ventures & Pilots</h2>
+            <a href="#open-innovation" className="startups-program-card" onClick={(event) => { event.preventDefault(); scrollToSection('open-innovation'); }}>
+              <h2 className="startups-program-title">Corporate Ventures &amp; Pilots</h2>
               <p className="startups-program-desc">
                 Open Innovation Hub aggregating commercial challenges from European corporations.
               </p>
-            </div>
+            </a>
 
-            <div className="startups-program-card" onClick={() => scrollToSection('mobani')}>
+            <a href="#mobani" className="startups-program-card" onClick={(event) => { event.preventDefault(); scrollToSection('mobani'); }}>
               <h2 className="startups-program-title">Sales Platform (Mobani)</h2>
               <p className="startups-program-desc">
-                Commercial market entry platform expanding Korean Fashion, B2C & B2B brands into Germany and France.
+                Commercial market entry platform expanding Korean Fashion, B2C &amp; B2B brands into Germany and France.
               </p>
-            </div>
+            </a>
           </div>
         </div>
       </section>

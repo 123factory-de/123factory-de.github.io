@@ -112,7 +112,12 @@ export default function Footer() {
             ) : (
               <>
                 <form onSubmit={handleSubmit} className="footer-form">
+                  <label htmlFor="footer-newsletter-email" className="visually-hidden">
+                    Email address for newsletter
+                  </label>
                   <input
+                    id="footer-newsletter-email"
+                    name="email"
                     type="email"
                     required
                     placeholder="Enter your email address"
@@ -120,13 +125,13 @@ export default function Footer() {
                     onChange={(e) => setEmail(e.target.value)}
                     className="form-input-field"
                   />
-                  <button type="submit" className="form-submit-button">
+                  <button type="submit" className="form-submit-button" aria-label="Subscribe to newsletter">
                     Submit
                   </button>
                 </form>
-                <p style={{ margin: '10px 0 0 0', fontSize: '12px', color: 'rgba(255, 255, 255, 0.4)', lineHeight: 1.5 }}>
+                <p style={{ margin: '10px 0 0 0', fontSize: '12px', color: 'rgba(255, 255, 255, 0.72)', lineHeight: 1.5 }}>
                   By subscribing, you agree to receive updates in accordance with our{' '}
-                  <Link to="/datenschutz" style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
+                  <Link to="/datenschutz" style={{ color: 'rgba(255, 255, 255, 0.82)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
                     Privacy Policy
                   </Link>
                   .
@@ -180,19 +185,19 @@ export default function Footer() {
               <div className="footer-legal-glow" />
               <span className="footer-legal-text">AGB</span>
             </Link>
-            <span style={{ color: 'rgba(255, 255, 255, 0.25)', userSelect: 'none' }}>•</span>
+            <span style={{ color: 'rgba(255, 255, 255, 0.78)', userSelect: 'none' }} aria-hidden="true">•</span>
             <Link to="/impressum" className="footer-legal-link is-impressum">
               <div className="footer-legal-glow" />
               <span className="footer-legal-text">Impressum</span>
             </Link>
-            <span style={{ color: 'rgba(255, 255, 255, 0.25)', userSelect: 'none' }}>•</span>
+            <span style={{ color: 'rgba(255, 255, 255, 0.78)', userSelect: 'none' }} aria-hidden="true">•</span>
             <Link to="/datenschutz" className="footer-legal-link is-datenschutz">
               <div className="footer-legal-glow" />
               <span className="footer-legal-text">Datenschutz</span>
             </Link>
           </div>
 
-          <div style={{ color: 'rgba(255, 255, 255, 0.45)', fontSize: '13px' }}>
+          <div style={{ color: 'rgba(255, 255, 255, 0.78)', fontSize: '13px' }}>
             &copy; {new Date().getFullYear()} 123 Factory GmbH. All rights reserved.
           </div>
         </div>
