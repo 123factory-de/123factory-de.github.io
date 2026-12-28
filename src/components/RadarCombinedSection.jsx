@@ -1,107 +1,30 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-
-const RADAR_GRANTS = [
-  {
-    id: 'korea-germany-2plus2',
-    name: 'Korea-Germany 2+2 Joint R&D 2026',
-    sub: 'KIAT × BMBF/DLR · AI & DeepTech',
-    badge: 'Active Call',
-    statusType: 'green',
-    category: 'Bilateral',
-    budget: 'Up to €350K / KRW 500M',
-    deadline: 'Nov 04, 2026',
-    link: 'https://fundingdb.123factory.de/',
-  },
-  {
-    id: 'celtic-next',
-    name: 'CELTIC-NEXT Autumn Call 2026',
-    sub: 'EUREKA Cluster · Next-Gen Telecom & ICT',
-    badge: 'D-5',
-    statusType: 'green',
-    category: 'Eureka',
-    budget: 'Up to €350K / KRW 500M',
-    deadline: 'Nov 18, 2026',
-    link: 'https://fundingdb.123factory.de/',
-  },
-  {
-    id: 'horizon-cl3',
-    name: 'Horizon Europe 2026 · Civil Security',
-    sub: 'HORIZON-CL3 · DeepTech & Resilient Infra',
-    badge: 'Open Call',
-    statusType: 'blue',
-    category: 'Horizon Europe',
-    budget: 'Multi-Million € Track',
-    deadline: 'Nov 26, 2026',
-    link: 'https://fundingdb.123factory.de/',
-  },
-  {
-    id: 'eurogia-2026',
-    name: 'EUROGIA 2026 · CleanTech & Energy',
-    sub: 'EUREKA Cluster · Decarbonization Joint R&D',
-    badge: 'D-12',
-    statusType: 'green',
-    category: 'Eureka',
-    budget: 'Up to €350K / KRW 500M',
-    deadline: 'Dec 02, 2026',
-    link: 'https://fundingdb.123factory.de/',
-  },
-];
-
-const RADAR_OPEN_INNOVATION = [
-  {
-    id: 'corbion',
-    corp: 'Corbion',
-    program: 'Corbion Open Innovation',
-    badge: 'Always Open',
-    badgeType: 'green',
-    category: 'BioTech',
-    desc: 'Sustainable algae fermentation, biochemicals & circular bio-ingredients.',
-    tags: ['BioTech', 'Circular'],
-  },
-  {
-    id: 'enel',
-    corp: 'Enel Group',
-    program: 'Enel Open Innovability®',
-    badge: 'Active Call',
-    badgeType: 'amber',
-    category: 'Energy & Climate',
-    desc: 'Deep-tech grid resilience, clean energy storage & decarbonization.',
-    tags: ['Energy', 'Storage'],
-  },
-  {
-    id: 'google',
-    corp: 'Google for Startups',
-    program: 'Accelerator Europe',
-    badge: 'Cohort 2026',
-    badgeType: 'green',
-    category: 'AI & DeepTech',
-    desc: 'Equity-free acceleration for seed to Series A ventures solving climate & enterprise with AI.',
-    tags: ['AI / ML', 'DeepTech'],
-  },
-  {
-    id: 'lufthansa',
-    corp: 'Lufthansa Group',
-    program: 'Innovation Hub Challenges',
-    badge: 'Rolling Pilot',
-    badgeType: 'cyan',
-    category: 'Corporate Pilots',
-    desc: 'Multimodal logistics, synthetic aviation fuels & autonomous operations.',
-    tags: ['Logistics', 'Aviation'],
-  },
-];
+import {
+  RADAR_STATS,
+  RADAR_GRANT_CATEGORIES,
+  RADAR_OI_CATEGORIES,
+  RADAR_GRANTS,
+  RADAR_OPEN_INNOVATION,
+  getLocalTodayMidnight,
+  isRadarCardActive,
+  formatRadarDday,
+} from '../data/radarData';
 
 export default function RadarCombinedSection() {
   const [activeGrantCat, setActiveGrantCat] = useState('All');
   const [activeOiCat, setActiveOiCat] = useState('All');
 
-  const filteredGrants = activeGrantCat === 'All'
-    ? RADAR_GRANTS
-    : RADAR_GRANTS.filter(g => g.category === activeGrantCat);
+  const today = getLocalTodayMidnight();
 
+  const activeGrants = RADAR_GRANTS.filter((g) => isRadarCardActive(g, today));
+  const filteredGrants = activeGrantCat === 'All'
+    ? activeGrants
+    : activeGrants.filter((g) => g.category === activeGrantCat);
+
+  const activeOi = RADAR_OPEN_INNOVATION.filter((p) => isRadarCardActive(p, today));
   const filteredOi = activeOiCat === 'All'
-    ? RADAR_OPEN_INNOVATION
-    : RADAR_OPEN_INNOVATION.filter(p => p.category === activeOiCat);
+    ? activeOi
+    : activeOi.filter((p) => p.category === activeOiCat);
 
   return (
     <section className="section radar-combined-section">
@@ -169,12 +92,12 @@ export default function RadarCombinedSection() {
               {/* Sub description */}
               <div className="radar-box-meta">
                 <span>European &amp; German bilateral non-dilutive grants</span>
-                <span className="radar-box-count">92+ Registered</span>
+                <span className="radar-box-count">{RADAR_STATS.fundingDbRegistered} Registered</span>
               </div>
 
               {/* Filter Pills */}
               <div className="radar-filter-row">
-                {['All', 'Eureka', 'Bilateral', 'Horizon Europe'].map((cat) => (
+                {RADAR_GRANT_CATEGORIES.map((cat) => (
                   <button
                     key={cat}
                     type="button"
@@ -188,28 +111,31 @@ export default function RadarCombinedSection() {
 
               {/* Compact Card List */}
               <div className="radar-cards-list">
-                {filteredGrants.slice(0, 3).map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="radar-card radar-card-blue"
-                  >
-                    <div className="radar-card-main">
-                      <div className="radar-card-topline">
-                        <span className="radar-card-tag blue-tag">{item.category}</span>
-                        <span className="radar-card-dday">{item.badge}</span>
+                {filteredGrants.slice(0, 3).map((item) => {
+                  const dday = formatRadarDday(item.deadline, today);
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="radar-card radar-card-blue"
+                    >
+                      <div className="radar-card-main">
+                        <div className="radar-card-topline">
+                          <span className="radar-card-tag blue-tag">{item.category}</span>
+                          {dday && <span className="radar-card-dday">{dday}</span>}
+                        </div>
+                        <h5 className="radar-card-name">{item.name}</h5>
+                        <p className="radar-card-sub">{item.sub}</p>
                       </div>
-                      <h5 className="radar-card-name">{item.name}</h5>
-                      <p className="radar-card-sub">{item.sub}</p>
-                    </div>
-                    <div className="radar-card-footer">
-                      <span className="radar-card-budget">{item.budget}</span>
-                      <span className="radar-card-arrow">↗</span>
-                    </div>
-                  </a>
-                ))}
+                      <div className="radar-card-footer">
+                        <span className="radar-card-budget">{item.budget}</span>
+                        <span className="radar-card-arrow">↗</span>
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
             </div>
 
@@ -258,12 +184,12 @@ export default function RadarCombinedSection() {
               {/* Sub description */}
               <div className="radar-box-meta">
                 <span>Corporate pilot challenges &amp; open innovation calls</span>
-                <span className="radar-box-count">30+ Active</span>
+                <span className="radar-box-count">{RADAR_STATS.openInnovationActive} Active</span>
               </div>
 
               {/* Filter Pills */}
               <div className="radar-filter-row">
-                {['All', 'AI & DeepTech', 'Energy & Climate', 'BioTech'].map((cat) => (
+                {RADAR_OI_CATEGORIES.map((cat) => (
                   <button
                     key={cat}
                     type="button"
@@ -277,32 +203,36 @@ export default function RadarCombinedSection() {
 
               {/* Compact Card List */}
               <div className="radar-cards-list">
-                {filteredOi.slice(0, 3).map((item) => (
-                  <a
-                    key={item.id}
-                    href="https://openinnovation.123factory.de/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="radar-card radar-card-green"
-                  >
-                    <div className="radar-card-main">
-                      <div className="radar-card-topline">
-                        <span className="radar-card-tag green-tag">{item.corp}</span>
-                        <span className="radar-card-dday green-dday">{item.badge}</span>
+                {filteredOi.slice(0, 3).map((item) => {
+                  const dday = formatRadarDday(item.deadline, today);
+                  const statusLabel = dday || item.badge || null;
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.link || 'https://openinnovation.123factory.de/'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="radar-card radar-card-green"
+                    >
+                      <div className="radar-card-main">
+                        <div className="radar-card-topline">
+                          <span className="radar-card-tag green-tag">{item.corp}</span>
+                          {statusLabel && <span className="radar-card-dday green-dday">{statusLabel}</span>}
+                        </div>
+                        <h5 className="radar-card-name">{item.program}</h5>
+                        <p className="radar-card-sub">{item.desc}</p>
                       </div>
-                      <h5 className="radar-card-name">{item.program}</h5>
-                      <p className="radar-card-sub">{item.desc}</p>
-                    </div>
-                    <div className="radar-card-footer">
-                      <div className="radar-tags-wrap">
-                        {item.tags.map((t) => (
-                          <span key={t} className="radar-tag-pill">{t}</span>
-                        ))}
+                      <div className="radar-card-footer">
+                        <div className="radar-tags-wrap">
+                          {item.tags.map((t) => (
+                            <span key={t} className="radar-tag-pill">{t}</span>
+                          ))}
+                        </div>
+                        <span className="radar-card-arrow">↗</span>
                       </div>
-                      <span className="radar-card-arrow">↗</span>
-                    </div>
-                  </a>
-                ))}
+                    </a>
+                  );
+                })}
               </div>
             </div>
 
