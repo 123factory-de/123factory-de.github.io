@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import SeoManager from './components/SeoManager';
 
 // Views
 import HomeView from './views/HomeView';
@@ -16,6 +17,7 @@ import AgbView from './views/AgbView';
 import ImpressumView from './views/ImpressumView';
 import DatenschutzView from './views/DatenschutzView';
 import AudiShowcaseView from './views/AudiShowcaseView';
+import NotFoundView from './views/NotFoundView';
 
 // Helper component to scroll to top on route change
 function ScrollToTop() {
@@ -31,6 +33,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <div className="app-container">
+      <SeoManager />
       <ScrollToTop />
       <Navbar />
       <Routes>
@@ -57,7 +60,7 @@ export default function App() {
         <Route path="/imprint" element={<ImpressumView />} />
         <Route path="/datenschutz" element={<DatenschutzView />} />
         <Route path="/privacy" element={<DatenschutzView />} />
-        <Route path="*" element={<HomeView />} />
+        <Route path="*" element={<NotFoundView />} />
       </Routes>
       <Footer />
     </div>

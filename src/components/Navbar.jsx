@@ -1,19 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import SideNavModal from './SideNavModal';
+import { FEED_POSTS } from '../data/feedData';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const isHome = location.pathname === '/';
+  const normalizedPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '');
+  const isHome = normalizedPath === '/';
+  const isValidFeedRoute =
+    normalizedPath === '/feed' ||
+    FEED_POSTS.some((p) => `/feed/${p.slug}` === normalizedPath);
   const isLightTheme =
-    location.pathname.startsWith('/feed') ||
-    location.pathname.startsWith('/startups') ||
-    location.pathname.startsWith('/studio') ||
-    location.pathname.startsWith('/corporates') ||
-    location.pathname.startsWith('/ventures') ||
-    location.pathname.startsWith('/portfolio') ||
-    location.pathname.startsWith('/companies');
+    isValidFeedRoute ||
+    normalizedPath === '/startups' ||
+    normalizedPath === '/studio' ||
+    normalizedPath === '/corporates' ||
+    normalizedPath === '/ventures' ||
+    normalizedPath === '/portfolio' ||
+    normalizedPath === '/companies';
 
   // Lock body scroll and handle ESC key when menu is open
   useEffect(() => {
